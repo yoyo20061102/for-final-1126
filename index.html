@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Commute Carbon Footprint Calculator</title>
-  <!-- Load Tailwind CSS -->
+  <title>EcoCommute — Daily Commute Carbon Footprint Calculator</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -50,7 +48,6 @@
   <header class="bg-eco-900 text-white sticky top-0 z-40 shadow-md border-b border-eco-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center space-x-2.5">
-        <!-- Leaf SVG Icon -->
         <div class="w-9 h-9 rounded-xl bg-eco-500/20 border border-eco-500/40 flex items-center justify-center text-emerald-400">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
@@ -62,31 +59,29 @@
       <nav class="flex items-center space-x-4 sm:space-x-6 text-sm font-medium text-emerald-100/90">
         <a href="#calculator" class="hover:text-white transition">Calculator</a>
         <a href="#comparison" class="hover:text-white transition">Comparison</a>
-        <a href="#exhaust-gallery" class="hover:text-white transition">Exhaust & Impact</a>
+        <a href="#exhaust-gallery" class="hover:text-white transition">Impact</a>
+        <a href="#roadmap" class="hover:text-white transition">Roadmap</a>
       </nav>
     </div>
   </header>
 
   <!-- 1. Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-br from-eco-900 via-eco-800 to-smog-900 text-white py-14 sm:py-20">
-    <!-- Decorative Background Glow -->
     <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
       <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-xs sm:text-sm font-medium text-emerald-200 tracking-wide">DAILY COMMUTE CARBON FOOTPRINT</span>
+        <span class="text-xs sm:text-sm font-medium text-emerald-200 tracking-wide">SDG 13 & SDG 11 · DAILY COMMUTE CARBON FOOTPRINT</span>
       </div>
 
-      <!-- Featured Prompt Headline -->
       <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-6">
-        “How much carbon dioxide do you produce per day if you decide to ride a bike, motorcycle, or drive a car?”
+        “How much carbon dioxide do you produce per day if you decide to ride a bike, take a bus, ride a motorcycle, or drive a car?”
       </h1>
 
-      <!-- Subtitle Description -->
       <p class="text-base sm:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed mb-8">
-        Your daily commute choice shapes our climate. Enter your average daily travel distance by bicycle, motorcycle, or car to instantly calculate your CO₂ emissions and discover how many trees are needed to offset your footprint.
+        Your daily commute choice shapes our climate. Enter your average daily travel distance by bicycle, public bus, motorcycle, or car to instantly calculate your CO₂ emissions and discover how many trees are needed to offset your footprint.
       </p>
 
       <div class="flex flex-wrap justify-center gap-3">
@@ -106,7 +101,6 @@
     <!-- 2. Core Feature - Daily Carbon Emission Calculator -->
     <section id="calculator" class="scroll-mt-20">
       <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-earth-200 overflow-hidden">
-        <!-- Card Header -->
         <div class="bg-eco-700 text-white px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2">
@@ -123,16 +117,13 @@
         </div>
 
         <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Left Control Panel: Transport Mode & Distance -->
+          <!-- Left Control Panel -->
           <div class="lg:col-span-6 space-y-7">
-            <!-- Step 1: Select Transport Mode -->
             <div>
               <label class="block text-sm font-bold text-slate-700 mb-3">
                 1. Choose Your Transport Mode
               </label>
-              <div id="vehicle-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Dynamically populated by JavaScript -->
-              </div>
+              <div id="vehicle-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
               <!-- Bicycle Lifecycle Toggle Switch -->
               <div id="bicycle-lifecycle-box" class="mt-3 p-3.5 rounded-2xl bg-eco-50 border border-eco-200 flex items-center justify-between gap-3">
@@ -147,7 +138,7 @@
               </div>
             </div>
 
-            <!-- Step 2: Set Average Daily Distance -->
+            <!-- Step 2: Distance -->
             <div class="bg-earth-50 p-5 rounded-2xl border border-earth-200 space-y-4">
               <div class="flex items-center justify-between">
                 <label for="distance-input" class="text-sm font-bold text-slate-700">
@@ -167,7 +158,6 @@
                 </div>
               </div>
 
-              <!-- Range Slider -->
               <input
                 type="range"
                 id="distance-slider"
@@ -178,13 +168,12 @@
                 class="w-full h-2.5 bg-earth-200 rounded-lg appearance-none cursor-pointer accent-eco-700"
               />
 
-              <!-- Quick Commute Scenario Presets -->
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <span class="text-xs text-slate-500 font-medium">Quick Presets:</span>
-                <button type="button" data-km="5" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-eco-500 hover:text-eco-700 transition">5 km Short Trip</button>
-                <button type="button" data-km="15" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-eco-500 hover:text-eco-700 transition">15 km City Commute</button>
-                <button type="button" data-km="30" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-eco-500 hover:text-eco-700 transition">30 km Cross-Town</button>
-                <button type="button" data-km="50" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-white border border-slate-200 hover:border-eco-500 hover:text-eco-700 transition">50 km Long Drive</button>
+                <button type="button" data-km="5" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg border transition">5 km Short Trip</button>
+                <button type="button" data-km="15" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg border transition">15 km City Commute</button>
+                <button type="button" data-km="30" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg border transition">30 km Cross-Town</button>
+                <button type="button" data-km="50" class="preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg border transition">50 km Long Drive</button>
               </div>
             </div>
           </div>
@@ -202,7 +191,6 @@
                 </span>
               </div>
 
-              <!-- Primary Daily CO2 Figure -->
               <div class="bg-white/5 border border-white/10 rounded-2xl p-5 mb-4 text-center">
                 <p class="text-xs text-slate-300 font-medium mb-1">Daily Carbon Dioxide Produced (Daily CO₂)</p>
                 <div class="flex items-baseline justify-center gap-2">
@@ -212,7 +200,6 @@
                 <p id="daily-grams-note" class="text-xs text-slate-400 mt-1">Equivalent to 1,425 grams of CO₂</p>
               </div>
 
-              <!-- Monthly & Yearly CO2 Grid -->
               <div class="grid grid-cols-2 gap-3.5 mb-5">
                 <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
                   <p class="text-xs text-slate-300">Monthly Emissions (30 days)</p>
@@ -229,10 +216,8 @@
               </div>
             </div>
 
-            <!-- Tree Sequestration Offset Card -->
             <div class="bg-emerald-950/80 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4">
               <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-400">
-                <!-- Tree SVG -->
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 19v3"/>
                   <path d="M8 19h8"/>
@@ -268,10 +253,7 @@
         </div>
       </div>
 
-      <!-- Horizontal Bar Chart List -->
-      <div id="comparison-bars" class="space-y-4">
-        <!-- Dynamically populated by JavaScript -->
-      </div>
+      <div id="comparison-bars" class="space-y-4"></div>
     </section>
 
     <!-- 4. Exhaust & Environmental Impact Visual Gallery -->
@@ -282,12 +264,11 @@
           The Hidden Cost of Tailpipe Exhaust & The Power of Clean Mobility
         </h2>
         <p class="text-sm sm:text-base text-slate-600 mt-2">
-          Burning fossil fuels in cars and motorcycles releases not only carbon dioxide (CO₂) that drives climate change, but also fine particulate matter (PM2.5), nitrogen oxides (NOx), and carbon monoxide that degrade urban air quality.
+          Burning fossil fuels in cars and motorcycles releases not only carbon dioxide (CO₂) that drives climate change, but also fine particulate matter (PM₂.₅), nitrogen oxides (NOₓ), and carbon monoxide (CO) that degrade urban air quality.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Card 1: Vehicle Exhaust Fumes -->
         <article class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition border border-earth-200 flex flex-col">
           <div class="relative h-56 bg-slate-800 overflow-hidden">
             <img
@@ -296,11 +277,7 @@
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <!-- SVG Fallback Illustration -->
             <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 flex-col items-center justify-center p-6 text-slate-300">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-amber-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-              </svg>
               <span class="text-xs font-semibold">Tailpipe Exhaust & Carbon Fumes</span>
             </div>
             <span class="absolute top-3 left-3 bg-red-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -320,7 +297,6 @@
           </div>
         </article>
 
-        <!-- Card 2: Urban Traffic Smog & Air Pollution -->
         <article class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition border border-earth-200 flex flex-col">
           <div class="relative h-56 bg-slate-800 overflow-hidden">
             <img
@@ -329,11 +305,7 @@
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <!-- SVG Fallback Illustration -->
             <div style="display:none;" class="w-full h-full bg-gradient-to-br from-zinc-700 to-stone-900 flex-col items-center justify-center p-6 text-slate-300">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-orange-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
               <span class="text-xs font-semibold">Urban Traffic & Smog Haze</span>
             </div>
             <span class="absolute top-3 left-3 bg-amber-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -344,16 +316,15 @@
             <div>
               <h3 class="text-lg font-bold text-slate-900 mb-2">Rush-Hour Congestion & Urban Smog</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Stop-and-go traffic and idling engines cause incomplete fuel combustion, concentrating PM2.5 particles and photochemical smog in dense cities—harming respiratory health and amplifying urban heat islands.
+                Stop-and-go traffic and idling engines cause incomplete fuel combustion, concentrating PM₂.₅ particles and photochemical smog in dense cities—harming respiratory health and amplifying urban heat islands.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-amber-700">
-              Environmental Impact: PM2.5 Particulates, NOx, Urban Heat
+              Environmental Impact: PM₂.₅ Particulates, NOₓ, Urban Heat
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Zero-Tailpipe Clean Cycling -->
         <article class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition border border-earth-200 flex flex-col">
           <div class="relative h-56 bg-eco-900 overflow-hidden">
             <img
@@ -362,13 +333,7 @@
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <!-- SVG Fallback Illustration -->
             <div style="display:none;" class="w-full h-full bg-gradient-to-br from-eco-700 to-eco-900 flex-col items-center justify-center p-6 text-emerald-200">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-emerald-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <circle cx="5.5" cy="17.5" r="3.5" />
-                <circle cx="18.5" cy="17.5" r="3.5" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2" />
-              </svg>
               <span class="text-xs font-semibold">Zero-Tailpipe Green Commuting</span>
             </div>
             <span class="absolute top-3 left-3 bg-emerald-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
@@ -379,7 +344,7 @@
             <div>
               <h3 class="text-lg font-bold text-slate-900 mb-2">Cycling & Low-Carbon Mobility</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Replacing short trips under 5 km with a bicycle eliminates tailpipe exhaust and traffic noise while boosting cardiovascular fitness. Even switching from a gas car to an electric scooter cuts emissions by over 85%.
+                Replacing short trips under 5 km with a bicycle eliminates tailpipe exhaust and traffic noise while boosting cardiovascular fitness. Even switching from a gas car to public transit or an electric scooter slashes per-passenger emissions.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-eco-700">
@@ -390,6 +355,33 @@
       </div>
     </section>
 
+    <!-- 5. Planned Expansions (Matches Presentation Slide) -->
+    <section id="roadmap" class="scroll-mt-20 bg-white rounded-3xl shadow-md border border-earth-200 p-6 sm:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-eco-700 bg-eco-100 px-2.5 py-1 rounded-md">PLANNED FEATURES</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">Coming Soon to EcoCommute</h2>
+        <p class="text-sm text-slate-600 mt-1">Modules scheduled for the next development phase before final submission.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-eco-50/70 border border-eco-200">
+          <span class="text-[11px] font-bold uppercase text-eco-700">Planned · Feature 01</span>
+          <h3 class="font-bold text-slate-900 mt-1">Taiwan Bike Lane Finder</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Recommendations for suitable cycling lanes and routes across Taiwan based on riding purpose and distance.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-eco-50/70 border border-eco-200">
+          <span class="text-[11px] font-bold uppercase text-eco-700">Planned · Feature 02</span>
+          <h3 class="font-bold text-slate-900 mt-1">YouBike Rental Guide</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Quick step-by-step guide on renting, returning, and using YouBike smoothly for everyday short trips.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-eco-50/70 border border-eco-200">
+          <span class="text-[11px] font-bold uppercase text-eco-700">Planned · Feature 03</span>
+          <h3 class="font-bold text-slate-900 mt-1">Food Carbon Footprint</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">Expand carbon tracking from daily commuting to everyday meals and dietary choices.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -397,7 +389,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
       <div>
         <p class="font-bold text-white">EcoCommute · Daily Commute Carbon Footprint Calculator</p>
-        <p class="text-slate-400 mt-1">Note: Emission factors represent average lifecycle/tailpipe estimates based on IEA and EPA reference benchmarks; actual figures vary by vehicle efficiency and grid mix.</p>
+        <p class="text-slate-400 mt-1">Note: Emission factors represent average lifecycle/tailpipe estimates based on IEA and EPA reference benchmarks; actual figures vary by vehicle efficiency, occupancy, and grid mix.</p>
       </div>
       <div class="text-slate-400 text-center sm:text-right">
         <p>Ride a Bike · Choose Clean Air · Protect Our Planet</p>
@@ -405,15 +397,13 @@
     </div>
   </footer>
 
-  <!-- Interactive Calculation & Chart Logic -->
   <script>
-    // Transport mode definitions and average emission factors (g CO2 / km)
     const VEHICLES = [
       {
         id: 'bicycle',
         name: 'Bicycle',
         subtitle: 'Zero Tailpipe Exhaust',
-        factor: 0, // Direct tailpipe = 0 g/km; toggleable to 16 g/km lifecycle
+        factor: 0,
         lifecycleFactor: 16,
         colorClass: 'bg-emerald-500',
         badgeText: 'Zero Tailpipe',
@@ -429,6 +419,16 @@
         badgeText: 'Low Carbon',
         badgeStyle: 'bg-teal-500/20 text-teal-300 border-teal-400/30',
         icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`
+      },
+      {
+        id: 'bus',
+        name: 'Public Bus',
+        subtitle: 'Per-Passenger Transit',
+        factor: 68,
+        colorClass: 'bg-sky-500',
+        badgeText: 'Shared Transit',
+        badgeStyle: 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>`
       },
       {
         id: 'motorcycle',
@@ -462,14 +462,12 @@
       }
     ];
 
-    // Application State
     let state = {
       selectedVehicleId: 'motorcycle',
       distanceKm: 15,
       includeBikeLifecycle: false
     };
 
-    // Retrieve active emission factor (g CO2 / km)
     function getEffectiveFactor(vehicle) {
       if (vehicle.id === 'bicycle' && state.includeBikeLifecycle) {
         return vehicle.lifecycleFactor;
@@ -477,7 +475,6 @@
       return vehicle.factor;
     }
 
-    // Render transport mode selector buttons
     function renderVehicleButtons() {
       const grid = document.getElementById('vehicle-grid');
       grid.innerHTML = VEHICLES.map(v => {
@@ -499,9 +496,7 @@
               ${v.icon}
             </div>
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <p class="font-bold text-sm text-slate-900 truncate">${v.name}</p>
-              </div>
+              <p class="font-bold text-sm text-slate-900 truncate">${v.name}</p>
               <p class="text-[11px] text-slate-500 truncate">${v.subtitle}</p>
               <p class="text-xs font-semibold mt-0.5 ${isSelected ? 'text-eco-700' : 'text-slate-600'}">
                 ~${currentFactor} g CO₂/km
@@ -512,33 +507,38 @@
       }).join('');
     }
 
-    // Handle transport mode selection
+    function highlightPresetButtons(km) {
+      document.querySelectorAll('.preset-km-btn').forEach(btn => {
+        const btnKm = parseFloat(btn.getAttribute('data-km'));
+        const active = btnKm === km;
+        btn.className = `preset-km-btn px-2.5 py-1 text-xs font-semibold rounded-lg border transition ${
+          active
+            ? 'bg-eco-700 text-white border-eco-700 shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-eco-500 hover:text-eco-700'
+        }`;
+      });
+    }
+
     function selectVehicle(id) {
       state.selectedVehicleId = id;
       renderVehicleButtons();
       updateCalculations();
     }
 
-    // Core calculation and UI update
     function updateCalculations() {
-      const vehicle = VEHICLES.find(v => v.id === state.selectedVehicleId) || VEHICLES[2];
+      const vehicle = VEHICLES.find(v => v.id === state.selectedVehicleId) || VEHICLES.find(v => v.id === 'motorcycle');
       const factor = getEffectiveFactor(vehicle);
       const km = Math.max(0, Number(state.distanceKm) || 0);
 
-      // Daily, Monthly (30 days), Annual (365 days) emissions in kg
       const dailyGrams = km * factor;
       const dailyKg = dailyGrams / 1000;
       const monthlyKg = dailyKg * 30;
       const yearlyKg = dailyKg * 365;
-
-      // Trees needed to offset annual CO2 (1 mature tree absorbs ~12 kg CO2/year)
       const treesNeeded = yearlyKg / 12;
 
-      // Update factor badge
       document.getElementById('selected-factor-badge').textContent = `Emission Factor: ${factor} g CO₂/km`;
-
-      // Update results dashboard
       document.getElementById('result-vehicle-title').textContent = `${vehicle.name} · ${km} km / day`;
+
       const impactTag = document.getElementById('impact-tag');
       impactTag.textContent = vehicle.badgeText;
       impactTag.className = `px-3 py-1 rounded-full text-xs font-bold border ${vehicle.badgeStyle}`;
@@ -549,15 +549,12 @@
       document.getElementById('yearly-co2').textContent = yearlyKg.toFixed(2);
       document.getElementById('trees-needed').textContent = treesNeeded.toFixed(1);
 
-      // Update comparison bar chart
+      highlightPresetButtons(km);
       renderComparisonChart(km, yearlyKg);
     }
 
-    // Render horizontal bar chart comparing all 5 transport modes
     function renderComparisonChart(km, currentYearlyKg) {
       document.getElementById('comp-km-label').textContent = `${km} km / day`;
-
-      // Max scale reference (SUV at 220 g/km)
       const maxDailyKg = Math.max(0.01, (km * 220) / 1000);
 
       const container = document.getElementById('comparison-bars');
@@ -584,7 +581,6 @@
                 <span class="text-xs text-slate-400 ml-2 hidden sm:inline">(${vYearlyKg.toFixed(1)} kg / yr)</span>
               </div>
             </div>
-            <!-- Progress Bar Track -->
             <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
               <div
                 class="h-full ${v.colorClass} rounded-full transition-all duration-500 ease-out"
@@ -595,7 +591,6 @@
         `;
       }).join('');
 
-      // Update annual carbon savings tip
       const savingTipEl = document.getElementById('saving-tip');
       const bikeFactor = getEffectiveFactor(VEHICLES[0]);
       const bikeYearlyKg = ((km * bikeFactor) / 1000) * 365;
@@ -608,14 +603,12 @@
       }
     }
 
-    // Bind event listeners and initialize
     document.addEventListener('DOMContentLoaded', () => {
       const distanceInput = document.getElementById('distance-input');
       const distanceSlider = document.getElementById('distance-slider');
       const lifecycleToggle = document.getElementById('bike-lifecycle-toggle');
       const presetButtons = document.querySelectorAll('.preset-km-btn');
 
-      // Sync numeric input with range slider
       distanceInput.addEventListener('input', (e) => {
         let val = parseFloat(e.target.value);
         if (isNaN(val) || val < 0) val = 0;
@@ -625,7 +618,6 @@
         updateCalculations();
       });
 
-      // Sync range slider with numeric input
       distanceSlider.addEventListener('input', (e) => {
         const val = parseFloat(e.target.value);
         state.distanceKm = val;
@@ -633,14 +625,12 @@
         updateCalculations();
       });
 
-      // Bicycle lifecycle emission toggle
       lifecycleToggle.addEventListener('change', (e) => {
         state.includeBikeLifecycle = e.target.checked;
         renderVehicleButtons();
         updateCalculations();
       });
 
-      // Quick scenario preset buttons
       presetButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const km = parseFloat(btn.getAttribute('data-km'));
@@ -651,7 +641,6 @@
         });
       });
 
-      // Initial render
       renderVehicleButtons();
       updateCalculations();
     });
