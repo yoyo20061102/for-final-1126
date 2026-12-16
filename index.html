@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EcoCommute Taiwan — Light & Smart Carbon Footprint Hub</title>
+  <title>EcoCommute — Commute & Food Carbon Footprint + Taiwan Bike Lanes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,6 @@
               50: '#f2fbf7',
               100: '#dff6ec',
               200: '#bcead7',
-              400: '#4ec99b',
               500: '#27ae7d',
               600: '#1b8c64',
               700: '#176f51',
@@ -30,7 +29,6 @@
             skysoft: {
               50: '#f3f9fe',
               100: '#e4f1fc',
-              500: '#3b9ae1',
               600: '#257ec4',
             }
           },
@@ -41,7 +39,7 @@
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
+              '50%': { transform: 'translateY(-8px)' },
             }
           }
         }
@@ -51,1164 +49,733 @@
   <style>
     body {
       font-size: 17px;
-      background: linear-gradient(180deg, #f2fbf7 0%, #f8fbff 45%, #f4faf7 100%);
+      background: linear-gradient(180deg, #f2fbf7 0%, #f8fbff 50%, #f3faf6 100%);
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .tab-btn-active {
-      background-color: #1b8c64;
-      color: #ffffff;
-      box-shadow: 0 10px 20px -5px rgba(27, 140, 100, 0.35);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
   </style>
 </head>
 <body class="text-slate-800 font-sans antialiased selection:bg-mint-500 selection:text-white">
 
-  <!-- Floating Glass Header -->
-  <header class="sticky top-3 z-40 max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="glass-card border border-mint-200/80 rounded-2xl shadow-lg shadow-mint-900/5 px-5 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-mint-500 to-emerald-400 text-white flex items-center justify-center shadow-md shadow-mint-500/30 group-hover:scale-105 transition">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-          </svg>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-3 z-30 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="glass-card border border-mint-200/80 rounded-2xl shadow-md px-5 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-mint-500 to-emerald-400 text-white flex items-center justify-center text-xl shadow">
+          🌿
         </div>
         <div>
-          <span class="font-extrabold text-xl text-slate-900 tracking-tight">EcoCommute</span>
-          <span class="hidden md:inline-block ml-2 text-sm font-semibold text-mint-700 bg-mint-100 px-2.5 py-0.5 rounded-full">Taiwan Green Mobility</span>
+          <span class="font-extrabold text-xl text-slate-900">EcoCommute</span>
+          <span class="hidden sm:inline-block ml-2 text-sm font-bold text-mint-700 bg-mint-100 px-2.5 py-0.5 rounded-full">Low-Carbon Hub</span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-base font-semibold text-slate-600">
-        <a href="#calculator" class="hover:text-mint-600 transition">CO₂ & Models</a>
-        <a href="#savings-compare" class="hover:text-mint-600 transition">Bike/MRT Savings</a>
-        <a href="#eco-planner" class="hover:text-mint-600 transition">Route & Carpool</a>
-        <a href="#taiwan-hub" class="hover:text-mint-600 transition">Bike, YouBike & Food</a>
-        <a href="#action-trees" class="hover:text-mint-600 transition">Plant Trees</a>
+      <nav class="hidden md:flex items-center gap-6 text-base font-bold text-slate-600">
+        <a href="#calc-and-food" class="hover:text-mint-600 transition">CO₂ & Food</a>
+        <a href="#comparison-section" class="hover:text-mint-600 transition">Comparison</a>
+        <a href="#lane-finder" class="hover:text-mint-600 transition">Bike Lanes</a>
+        <a href="#youbike-guide" class="hover:text-mint-600 transition">YouBike Guide</a>
+        <a href="#tree-action" class="hover:text-mint-600 transition">Plant Trees</a>
       </nav>
-
-      <a href="#calculator" class="px-4 py-2.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-bold text-sm sm:text-base shadow-md shadow-mint-600/20 transition">
-        Start Calculating
-      </a>
     </div>
   </header>
 
-  <!-- 1. Light & Floating Hero Section -->
-  <section class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
-    <!-- Floating Decorative Orbs -->
-    <div class="absolute top-10 left-10 w-72 h-72 bg-mint-200/50 rounded-full blur-3xl animate-float-slow pointer-events-none"></div>
-    <div class="absolute bottom-5 right-10 w-80 h-80 bg-skysoft-100/80 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
+  <!-- Light & Floating Hero -->
+  <section class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="absolute top-6 left-8 w-72 h-72 bg-mint-200/50 rounded-full blur-3xl animate-float-slow pointer-events-none"></div>
+    <div class="absolute bottom-2 right-8 w-80 h-80 bg-skysoft-100/80 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-      <div class="inline-flex items-center gap-2.5 bg-white/90 border border-mint-200 rounded-full px-5 py-2 mb-7 shadow-sm animate-float-slow">
-        <span class="w-2.5 h-2.5 rounded-full bg-mint-500 animate-ping"></span>
-        <span class="text-sm sm:text-base font-bold text-mint-800">Breathe Lighter · Move Smarter · Track Your Everyday Impact</span>
+      <div class="inline-flex items-center gap-2 bg-white/90 border border-mint-200 rounded-full px-5 py-2 mb-5 shadow-sm animate-float-slow">
+        <span class="w-2.5 h-2.5 rounded-full bg-mint-500"></span>
+        <span class="text-sm sm:text-base font-bold text-mint-800">Commute Emissions × Food Carbon × Bike Lane Distance</span>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6">
-        How Much CO₂ Does Your <br class="hidden sm:inline" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-mint-600 via-teal-500 to-skysoft-600">
-          Daily Routine Really Create?
-        </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        How Much CO₂ Do Your Daily
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-mint-600 to-skysoft-600">Trips & Meals</span>
+        Produce?
       </h1>
 
-      <p class="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-9">
-        Compare real vehicle models, discover how much carbon you save by taking the <strong>MRT or YouBike</strong>, plan low-emission routes, find carpool buddies, and calculate your meal footprint—all in one breezy dashboard.
+      <p class="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        Calculate <strong>commute and vehicle-model emissions</strong> on the left, <strong>daily ingredient emissions</strong> on the right, and explore the <strong>transport comparison table</strong>, <strong>Google Maps bike lane distances</strong>, and <strong>YouBike rental guide</strong> below.
       </p>
-
-      <!-- Floating Quick Jump Pills -->
-      <div class="flex flex-wrap justify-center gap-3.5">
-        <a href="#calculator" class="px-7 py-4 rounded-2xl bg-mint-600 hover:bg-mint-700 text-white font-bold text-base sm:text-lg shadow-xl shadow-mint-600/25 transition transform hover:-translate-y-1">
-          🚗 Commute & Vehicle Models
-        </a>
-        <a href="#taiwan-hub" class="px-7 py-4 rounded-2xl bg-white hover:bg-mint-50 text-slate-800 border border-mint-200 font-bold text-base sm:text-lg shadow-lg shadow-slate-200/50 transition transform hover:-translate-y-1">
-          🚲 Bike Lanes, YouBike & Food
-        </a>
-      </div>
-
-      <!-- Quick Summary Floating Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mt-12 text-left">
-        <div class="glass-card border border-white rounded-2xl p-5 shadow-md">
-          <p class="text-sm font-bold text-mint-700 uppercase">Step 1 · Compare Models</p>
-          <p class="text-base text-slate-700 font-medium mt-1">Select popular scooters, hybrids, EVs, MRT, or bicycles with real g/km data.</p>
-        </div>
-        <div class="glass-card border border-white rounded-2xl p-5 shadow-md">
-          <p class="text-sm font-bold text-skysoft-600 uppercase">Step 2 · Smart Routes</p>
-          <p class="text-base text-slate-700 font-medium mt-1">Plan eco-routes, match carpool rides, or browse Taiwan bike lanes.</p>
-        </div>
-        <div class="glass-card border border-white rounded-2xl p-5 shadow-md">
-          <p class="text-sm font-bold text-amber-600 uppercase">Step 3 · Take Action</p>
-          <p class="text-base text-slate-700 font-medium mt-1">Track meal emissions, ask our AI assistant, or support tree-planting groups.</p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Main Organized Content Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 space-y-20 pb-20">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16 pb-20">
 
-    <!-- SECTION 1: Commute Calculator & Popular Vehicle Model Database -->
-    <section id="calculator" class="scroll-mt-24">
-      <div class="glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 overflow-hidden">
-        <!-- Section Banner -->
-        <div class="bg-gradient-to-r from-mint-700 via-mint-600 to-teal-600 text-white px-6 sm:px-10 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <!-- 1. CO2 Calculator (Left) + Food Carbon Calculator (Right, side by side) -->
+    <section id="calc-and-food" class="scroll-mt-24 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Commute & Popular Vehicle Models CO2 Calculator -->
+      <div class="xl:col-span-6 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-mint-700 to-teal-600 text-white px-6 py-5 flex items-center justify-between gap-3">
           <div>
-            <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-2">Module 01 · Transport & Vehicle Models</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold">Daily Commute & Vehicle Model Calculator</h2>
-            <p class="text-mint-100 text-base mt-1">Pick a general transport mode or select a specific popular vehicle model for realistic emissions.</p>
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Transport CO₂</span>
+            <h2 class="text-2xl font-extrabold mt-1">Commute CO₂ Calculator</h2>
           </div>
-          <div id="selected-factor-badge" class="bg-white/15 backdrop-blur-md border border-white/25 text-white text-base font-bold px-4 py-2.5 rounded-2xl self-start md:self-center">
-            Factor: 92 g CO₂/km
-          </div>
+          <span id="selected-factor-badge" class="bg-white/15 border border-white/25 text-white text-sm font-bold px-3.5 py-1.5 rounded-xl shrink-0">
+            92 g CO₂/km
+          </span>
         </div>
 
-        <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <!-- Left Controls -->
-          <div class="lg:col-span-7 space-y-8">
-            <!-- Transport Mode Grid (Now includes MRT) -->
+        <div class="p-6 space-y-6">
+          <!-- Transport Category (Includes MRT) -->
+          <div>
+            <label class="block text-base font-extrabold text-slate-800 mb-2.5">1. Select Transport Mode</label>
+            <div id="vehicle-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Popular Vehicle Models -->
+          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-4">
+            <label for="model-select" class="block text-base font-extrabold text-slate-800 mb-2">
+              2. Popular Vehicle Model Emissions
+            </label>
+            <select id="model-select" class="w-full bg-white border-2 border-skysoft-200 focus:border-mint-500 rounded-xl px-3.5 py-2.5 text-base font-bold text-slate-800">
+            </select>
+            <p id="model-spec-note" class="mt-2.5 text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70"></p>
+          </div>
+
+          <!-- Bicycle Lifecycle Toggle -->
+          <div class="p-3.5 rounded-2xl bg-mint-50 border border-mint-200 flex items-center justify-between gap-3">
             <div>
-              <label class="block text-lg font-extrabold text-slate-800 mb-3.5">
-                1. Choose Transport Category
-              </label>
-              <div id="vehicle-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+              <p class="text-sm sm:text-base font-bold text-mint-900">Include bike manufacturing & rider food energy (~16 g/km)</p>
+              <p class="text-xs sm:text-sm text-slate-600">Default is 0 g/km direct tailpipe emissions</p>
             </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" id="bike-lifecycle-toggle" class="sr-only peer" />
+              <div class="w-12 h-7 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-mint-600"></div>
+            </label>
+          </div>
 
-            <!-- Popular Vehicle Models Selector -->
-            <div class="bg-skysoft-50/90 border border-skysoft-100 rounded-2xl p-5 sm:p-6">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <label for="model-select" class="text-lg font-extrabold text-slate-800">
-                  2. Popular Vehicle Model (Detailed Emissions)
-                </label>
-                <span class="text-xs font-bold text-skysoft-600 bg-white px-3 py-1 rounded-full border border-skysoft-100">Model-Specific Data</span>
-              </div>
-              <p class="text-sm sm:text-base text-slate-600 mb-3">
-                Different engines and battery sizes emit very different amounts of CO₂. Choose a representative model below:
-              </p>
-              <select id="model-select" class="w-full bg-white border-2 border-skysoft-200 focus:border-mint-500 rounded-xl px-4 py-3.5 text-base font-bold text-slate-800 shadow-sm focus:outline-none">
-                <!-- Populated by JS -->
-              </select>
-              <div id="model-spec-note" class="mt-3 text-sm text-slate-600 bg-white/80 rounded-xl p-3 border border-slate-200/70">
-                <!-- Model details injected here -->
+          <!-- Daily Distance -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="distance-input" class="text-base font-extrabold text-slate-800">3. Daily Commute Distance</label>
+              <div class="flex items-center bg-mint-50 border border-mint-300 rounded-xl px-3 py-1">
+                <input type="number" id="distance-input" min="0" max="500" step="1" value="15" class="w-20 text-right font-extrabold text-xl text-mint-800 bg-transparent focus:outline-none" />
+                <span class="ml-1.5 text-sm font-bold text-mint-700">km</span>
               </div>
             </div>
-
-            <!-- Bicycle Lifecycle Toggle -->
-            <div id="bicycle-lifecycle-box" class="p-4 rounded-2xl bg-mint-50 border border-mint-200 flex items-center justify-between gap-4">
-              <div>
-                <p class="text-base font-bold text-mint-900">Include bicycle manufacturing & food energy (~16 g/km)?</p>
-                <p class="text-sm text-slate-600 mt-0.5">Direct tailpipe emission is 0 g/km; toggle on to include full lifecycle estimates.</p>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                <input type="checkbox" id="bike-lifecycle-toggle" class="sr-only peer" />
-                <div class="w-12 h-7 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-mint-600"></div>
-              </label>
-            </div>
-
-            <!-- Distance Input -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="distance-input" class="text-lg font-extrabold text-slate-800">
-                  3. Daily Round-Trip Distance
-                </label>
-                <div class="flex items-center bg-mint-50 border-2 border-mint-300 rounded-xl px-4 py-2">
-                  <input
-                    type="number"
-                    id="distance-input"
-                    min="0"
-                    max="500"
-                    step="0.5"
-                    value="15"
-                    class="w-24 text-right font-extrabold text-2xl text-mint-800 bg-transparent focus:outline-none"
-                  />
-                  <span class="ml-2 text-base font-bold text-mint-700">km / day</span>
-                </div>
-              </div>
-
-              <input
-                type="range"
-                id="distance-slider"
-                min="0"
-                max="120"
-                step="1"
-                value="15"
-                class="w-full h-3 bg-mint-100 rounded-lg appearance-none cursor-pointer accent-mint-600"
-              />
-
-              <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                <span class="text-sm text-slate-500 font-bold">Quick Presets:</span>
-                <button type="button" data-km="5" class="preset-km-btn px-3.5 py-1.5 text-sm font-bold rounded-xl border transition">5 km Local</button>
-                <button type="button" data-km="15" class="preset-km-btn px-3.5 py-1.5 text-sm font-bold rounded-xl border transition">15 km City</button>
-                <button type="button" data-km="30" class="preset-km-btn px-3.5 py-1.5 text-sm font-bold rounded-xl border transition">30 km Cross-District</button>
-                <button type="button" data-km="50" class="preset-km-btn px-3.5 py-1.5 text-sm font-bold rounded-xl border transition">50 km Highway</button>
-              </div>
+            <input type="range" id="distance-slider" min="0" max="120" step="1" value="15" class="w-full h-2.5 bg-mint-100 rounded-lg appearance-none cursor-pointer accent-mint-600" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-km="5" class="preset-km-btn px-3 py-1 text-xs sm:text-sm font-bold rounded-lg border">5 km</button>
+              <button type="button" data-km="15" class="preset-km-btn px-3 py-1 text-xs sm:text-sm font-bold rounded-lg border">15 km</button>
+              <button type="button" data-km="30" class="preset-km-btn px-3 py-1 text-xs sm:text-sm font-bold rounded-lg border">30 km</button>
+              <button type="button" data-km="50" class="preset-km-btn px-3 py-1 text-xs sm:text-sm font-bold rounded-lg border">50 km</button>
             </div>
           </div>
 
-          <!-- Right Floating Result Card -->
-          <div class="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-mint-900 via-teal-900 to-slate-900 text-white rounded-3xl p-7 sm:p-8 shadow-2xl">
-            <div>
-              <div class="flex items-start justify-between gap-3 border-b border-white/15 pb-5 mb-6">
-                <div>
-                  <p class="text-xs uppercase tracking-wider text-mint-300 font-bold">Your Commute Footprint</p>
-                  <h3 id="result-vehicle-title" class="text-xl sm:text-2xl font-extrabold text-white mt-1">KYMCO GP 125 · 15 km/day</h3>
-                </div>
-                <span id="impact-tag" class="px-3.5 py-1.5 rounded-full text-sm font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30 shrink-0">
-                  Moderate
-                </span>
-              </div>
-
-              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 mb-5 text-center">
-                <p class="text-sm text-mint-100 font-semibold mb-1">Daily Carbon Dioxide Produced</p>
-                <div class="flex items-baseline justify-center gap-2">
-                  <span id="daily-co2" class="text-5xl sm:text-6xl font-extrabold tracking-tight text-amber-300">1.38</span>
-                  <span class="text-lg font-bold text-slate-200">kg CO₂/day</span>
-                </div>
-                <p id="daily-grams-note" class="text-sm text-slate-300 mt-1.5">1,380 grams of CO₂ per day</p>
-              </div>
-
-              <div class="grid grid-cols-2 gap-4 mb-6">
-                <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
-                  <p class="text-sm text-slate-300">Monthly (30 days)</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-                    <span id="monthly-co2">41.4</span> <span class="text-sm font-normal text-slate-300">kg</span>
-                  </p>
-                </div>
-                <div class="bg-white/10 border border-white/10 rounded-2xl p-4">
-                  <p class="text-sm text-slate-300">Annual (365 days)</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-orange-300 mt-1">
-                    <span id="yearly-co2">503.7</span> <span class="text-sm font-normal text-slate-300">kg</span>
-                  </p>
-                </div>
-              </div>
+          <!-- Transport Results -->
+          <div class="bg-gradient-to-br from-mint-900 to-slate-900 text-white rounded-2xl p-5 grid grid-cols-3 gap-3 text-center">
+            <div class="bg-white/10 rounded-xl p-3">
+              <p class="text-xs text-mint-200">Daily CO₂</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1"><span id="daily-co2">1.38</span><span class="text-xs font-normal ml-1">kg</span></p>
             </div>
-
-            <div class="bg-mint-500/20 border border-mint-400/40 rounded-2xl p-5 flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-mint-400/25 flex items-center justify-center shrink-0 text-mint-300 text-2xl">
-                🌳
-              </div>
-              <div>
-                <p class="text-xs uppercase tracking-wider text-mint-300 font-bold">Annual Tree Offset (12 kg/tree/yr)</p>
-                <p class="text-base text-white mt-1 leading-snug">
-                  Requires <span id="trees-needed" class="text-2xl font-extrabold text-mint-300 mx-1">42.0</span> mature trees to absorb your yearly commute CO₂.
-                </p>
-              </div>
+            <div class="bg-white/10 rounded-xl p-3">
+              <p class="text-xs text-slate-300">Annual CO₂</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1"><span id="yearly-co2">503.7</span><span class="text-xs font-normal ml-1">kg</span></p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3">
+              <p class="text-xs text-mint-200">Trees Needed</p>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1"><span id="trees-needed">42.0</span><span class="text-xs font-normal ml-1">/yr</span></p>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Right: Food Carbon Calculator (Popular Ingredients, placed right next to CO2 Calculator) -->
+      <div id="food-calculator" class="xl:col-span-6 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-amber-200/90 overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-600 to-orange-500 text-white px-6 py-5 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Food Carbon Calculator</span>
+            <h2 class="text-2xl font-extrabold mt-1">Ingredient Carbon Calculator</h2>
+          </div>
+          <span class="bg-white/15 border border-white/25 text-white text-sm font-bold px-3.5 py-1.5 rounded-xl shrink-0">
+            g CO₂ per 100g
+          </span>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <p class="text-sm sm:text-base text-slate-600">
+            Select popular ingredients—including potatoes, cabbage, tomatoes, rice, eggs, and meats—and enter weight in grams (g) to see how much $\text{CO}_2$ each produces:
+          </p>
+
+          <div id="ingredient-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
+
+          <div class="bg-gradient-to-br from-amber-900 to-orange-950 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-amber-200 font-bold">Total Daily Food Footprint</p>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="food-total-grams" class="text-3xl sm:text-4xl font-extrabold text-amber-300">0</span>
+                <span class="text-base font-bold text-amber-100">g CO₂</span>
+                <span id="food-total-kg" class="text-sm text-slate-300 ml-1">(0.00 kg)</span>
+              </div>
+            </div>
+            <div class="bg-white/10 rounded-xl px-4 py-3 text-sm text-amber-100">
+              <span>Commute + Food Total:</span>
+              <strong id="combined-daily-kg" class="text-lg text-emerald-300">1.38 kg CO₂/day</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
-    <!-- SECTION 2: Bike & MRT Savings Comparison Feature -->
-    <section id="savings-compare" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-10">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+    <!-- 2. Transport Comparison Chart & Table Only -->
+    <section id="comparison-section" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-mint-700 bg-mint-100 px-3 py-1 rounded-full">Module 02 · CO₂ Savings Spotlight</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-mint-700 bg-mint-100 px-3 py-1 rounded-full">Transport Comparison</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-            How Much CO₂ Do You Save by Biking or Taking the MRT?
+            Daily & Annual CO₂ Comparison Across Modes
+          </h2>
+        </div>
+        <div class="text-base font-bold text-mint-800 bg-mint-50 border border-mint-200 px-4 py-2 rounded-xl">
+          Distance: <span id="comp-km-label" class="text-mint-700">15 km / day</span>
+        </div>
+      </div>
+
+      <div id="comparison-bars" class="space-y-3.5 mb-8"></div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="w-full text-left border-collapse text-sm sm:text-base">
+          <thead>
+            <tr class="bg-mint-50 text-slate-800 border-b border-slate-200">
+              <th class="py-3.5 px-4 font-extrabold">Transport Mode</th>
+              <th class="py-3.5 px-4 font-extrabold">Factor (g/km)</th>
+              <th class="py-3.5 px-4 font-extrabold">Daily (kg)</th>
+              <th class="py-3.5 px-4 font-extrabold">Monthly (kg)</th>
+              <th class="py-3.5 px-4 font-extrabold">Annual (kg)</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Bike Lane Finder: City List + Google Maps Location & Distance -->
+    <section id="lane-finder" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-skysoft-600 bg-skysoft-100 px-3 py-1 rounded-full">Bike Lane Finder · Google Maps</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+            Taiwan Bike Lanes & Distance From Your Location
           </h2>
           <p class="text-base text-slate-600 mt-1">
-            Comparing <strong id="comp-km-label" class="text-mint-700">15 km / day</strong> against driving a standard gasoline sedan (175 g/km) or SUV (225 g/km).
+            Pick your city from the list or click "Locate My Position" to calculate how far each bike lane is from where you are using Google Maps coordinates.
           </p>
         </div>
-      </div>
 
-      <!-- Dedicated Bike vs MRT Savings Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <div class="rounded-3xl bg-gradient-to-br from-emerald-50 to-mint-100/70 border border-mint-200 p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-mint-600 text-white text-xs font-extrabold">🚲 SWITCH TO BICYCLE / YOUBIKE</span>
-              <span class="text-sm font-bold text-mint-800">0 g tailpipe CO₂/km</span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Biking Instead of Driving a Car</h3>
-            <p class="text-base text-slate-700 mt-2">
-              For your <span class="font-bold sync-km">15</span> km daily commute, riding a bike instead of a gasoline car saves:
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-mint-200/80 grid grid-cols-2 gap-4">
-            <div>
-              <p class="text-sm font-semibold text-slate-600">Daily CO₂ Saved</p>
-              <p class="text-2xl sm:text-3xl font-extrabold text-mint-700"><span id="save-bike-daily">2.63</span> kg</p>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-slate-600">Yearly CO₂ Saved</p>
-              <p class="text-2xl sm:text-3xl font-extrabold text-mint-700"><span id="save-bike-yearly">958.1</span> kg</p>
-            </div>
-          </div>
-        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="city-select" onchange="onCityOrLocationChange()" class="bg-white border-2 border-mint-300 rounded-xl px-4 py-3 text-base font-bold text-slate-800 shadow-sm">
+            <option value="all">All Cities</option>
+            <option value="Taoyuan City">Taoyuan City</option>
+            <option value="Taipei City">Taipei City</option>
+            <option value="New Taipei City">New Taipei City</option>
+            <option value="Taichung City">Taichung City</option>
+            <option value="Tainan City">Tainan City</option>
+            <option value="Kaohsiung City">Kaohsiung City</option>
+            <option value="Nantou County">Nantou County</option>
+            <option value="Yilan County">Yilan County</option>
+          </select>
 
-        <div class="rounded-3xl bg-gradient-to-br from-skysoft-50 to-blue-100/60 border border-skysoft-200 p-6 sm:p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-skysoft-600 text-white text-xs font-extrabold">🚇 SWITCH TO MRT METRO</span>
-              <span class="text-sm font-bold text-skysoft-700">~30 g CO₂/km</span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Taking the MRT Instead of Driving</h3>
-            <p class="text-base text-slate-700 mt-2">
-              Taking the MRT cuts per-passenger emissions by <strong>~83%</strong> compared to driving solo, saving:
-            </p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-skysoft-200/80 grid grid-cols-2 gap-4">
-            <div>
-              <p class="text-sm font-semibold text-slate-600">Daily CO₂ Saved</p>
-              <p class="text-2xl sm:text-3xl font-extrabold text-skysoft-600"><span id="save-mrt-daily">2.18</span> kg</p>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-slate-600">Yearly CO₂ Saved</p>
-              <p class="text-2xl sm:text-3xl font-extrabold text-skysoft-600"><span id="save-mrt-yearly">793.9</span> kg</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full Mode Comparison Bars -->
-      <h3 class="text-lg font-extrabold text-slate-800 mb-4">All Transport Modes Side-by-Side (<span class="sync-km">15</span> km / day)</h3>
-      <div id="comparison-bars" class="space-y-4"></div>
-    </section>
-
-    <!-- SECTION 3: Eco-Route Planner & Carpool Matching -->
-    <section id="eco-planner" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <!-- Eco-Route Planner (7 cols) -->
-      <div class="lg:col-span-7 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-8 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">Module 03A · Smart Navigation</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Eco-Route Planner</h2>
-          <p class="text-base text-slate-600 mt-1 mb-6">Compare multi-modal routes between popular Taiwan hubs and discover the lowest-carbon way to travel.</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-            <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">Origin (Start Point)</label>
-              <select id="route-origin" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base font-semibold text-slate-800">
-                <option value="banqiao">Banqiao Station (板橋車站)</option>
-                <option value="zhongli">Zhongli / Pingzhen (中壢/平鎮)</option>
-                <option value="taichung_hsr">Taichung HSR Station (高鐵台中站)</option>
-                <option value="zuoying">Zuoying Station (高雄左營站)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">Destination (End Point)</label>
-              <select id="route-dest" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base font-semibold text-slate-800">
-                <option value="taipei101">Taipei 101 / Xinyi (台北101)</option>
-                <option value="ntu">National Taiwan Univ. (台灣大學)</option>
-                <option value="fengjia">Fengjia Night Market (逢甲商圈)</option>
-                <option value="pier2">Pier-2 Art Center (駁二藝術特區)</option>
-              </select>
-            </div>
-          </div>
-
-          <button type="button" onclick="calculateEcoRoutes()" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-md transition mb-6">
-            Compare Eco-Routes & Carbon Options
+          <button type="button" onclick="locateUserWithGPS()" class="px-5 py-3 rounded-xl bg-skysoft-600 hover:bg-skysoft-700 text-white font-bold text-base shadow transition">
+            📍 Locate My Position
           </button>
-
-          <div id="eco-route-results" class="space-y-3.5">
-            <!-- Injected by JS -->
-          </div>
         </div>
       </div>
 
-      <!-- Carpool Matching (5 cols) -->
-      <div class="lg:col-span-5 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-skysoft-200/80 p-6 sm:p-8 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-skysoft-700 bg-skysoft-100 px-3 py-1 rounded-full">Module 03B · Shared Rides</span>
-            <span class="text-xs font-bold text-mint-700">● 3 Active Matches</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Carpool Matching</h2>
-          <p class="text-base text-slate-600 mt-1 mb-5">Share seats with commuters on similar routes—cutting per-person car emissions by up to 75%.</p>
-
-          <!-- Filter by Corridor -->
-          <div class="mb-4">
-            <select id="carpool-filter" onchange="renderCarpoolList()" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-base font-semibold text-slate-800">
-              <option value="all">All Commute Corridors (Taoyuan / Taipei / Taichung)</option>
-              <option value="taoyuan">Taoyuan / Pingzhen → Taipei</option>
-              <option value="newtaipei">Banqiao / Xindian → Neihu Tech Park</option>
-              <option value="taichung">Taichung Station → Central Science Park</option>
-            </select>
+      <!-- Location Status & Embedded Google Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-skysoft-600">Current Reference Point</p>
+            <p id="location-status-text" class="text-base font-extrabold text-slate-900 mt-1">
+              Using Taoyuan City Center as default reference point
+            </p>
+            <p id="location-coords-text" class="text-xs text-slate-500 mt-1">Coordinates: 24.9500, 121.2000</p>
           </div>
 
-          <div id="carpool-list" class="space-y-3.5">
-            <!-- Injected by JS -->
+          <div class="bg-mint-50 border border-mint-200 rounded-xl p-4 text-sm text-slate-700">
+            <p class="font-bold text-mint-800">💡 How Distance Works</p>
+            <p class="mt-1">Click "Locate My Position" to use your live GPS coordinates, or select a city from the dropdown. Each bike lane card displays its distance (km) from your point and a direct Google Maps cycling directions link.</p>
           </div>
+
+          <a id="google-maps-current-link" href="https://www.google.com/maps/search/?api=1&query=24.9500,121.2000" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-4 rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-bold text-sm transition">
+            Open Current Location in Google Maps ↗
+          </a>
         </div>
 
-        <div class="mt-5 pt-4 border-t border-slate-200/80">
-          <button type="button" onclick="offerCarpoolRide()" class="w-full py-3 rounded-xl bg-skysoft-600 hover:bg-skysoft-700 text-white font-bold text-base transition">
-            + Post My Commute Route to Offer Seats
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 shadow-sm min-h-[280px] bg-slate-100">
+          <iframe
+            id="google-map-frame"
+            title="Google Maps Location Preview"
+            class="w-full h-full min-h-[280px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=24.9500,121.2000&z=12&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Bike Lane Cards with Distance -->
+      <div id="bike-lanes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. YouBike Rental Guide (Standalone section) -->
+    <section id="youbike-guide" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">YouBike Rental Guide</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">How to Rent a YouBike 2.0</h2>
+        </div>
+        <div class="flex bg-white p-1 rounded-xl border border-slate-200 self-start">
+          <button type="button" id="yb-card-btn" onclick="setYouBikeMode('card')" class="px-4 py-2 rounded-lg bg-amber-500 text-white font-bold text-sm">
+            💳 EasyCard / iPASS
           </button>
-          <p id="carpool-toast" class="text-sm font-bold text-mint-700 mt-2 hidden"></p>
+          <button type="button" id="yb-app-btn" onclick="setYouBikeMode('app')" class="px-4 py-2 rounded-lg text-slate-700 font-bold text-sm">
+            📱 App QR Scan
+          </button>
         </div>
       </div>
+
+      <div id="youbike-steps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
 
-    <!-- SECTION 4: Presentation Core Expansion Hub (Bike Lane Finder, YouBike Guide, Food Carbon Calculator) -->
-    <section id="taiwan-hub" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-10">
-      <div class="text-center max-w-3xl mx-auto mb-8">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-mint-700 bg-mint-100 px-3 py-1 rounded-full">Module 04 · Interactive Lifestyle Suite</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-          Taiwan Bike Lanes, YouBike Guide & Food Carbon
-        </h2>
-        <p class="text-base sm:text-lg text-slate-600 mt-2">
-          Switch between the three interactive tools below to plan your ride, master YouBike rentals, and measure your daily meal footprint.
-        </p>
-      </div>
+    <!-- 5. Tree Planting Volunteers & Donations -->
+    <section id="tree-action" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-8">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-mint-700 bg-mint-100 px-3 py-1 rounded-full">Tree Planting & Volunteers</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 mb-6">Tree Planting Donations & Volunteer Links</h2>
 
-      <!-- Organized Navigation Tabs -->
-      <div class="flex flex-wrap justify-center gap-3 mb-8">
-        <button type="button" id="tab-bikelane" onclick="switchHubTab('bikelane')" class="tab-btn-active px-6 py-3.5 rounded-2xl font-extrabold text-base transition border border-mint-200">
-          1. Taiwan Bike Lane Finder
-        </button>
-        <button type="button" id="tab-youbike" onclick="switchHubTab('youbike')" class="bg-white text-slate-700 hover:bg-mint-50 px-6 py-3.5 rounded-2xl font-extrabold text-base transition border border-slate-200">
-          2. YouBike Rental Guide
-        </button>
-        <button type="button" id="tab-food" onclick="switchHubTab('food')" class="bg-white text-slate-700 hover:bg-mint-50 px-6 py-3.5 rounded-2xl font-extrabold text-base transition border border-slate-200">
-          3. Food Carbon Calculator
-        </button>
-      </div>
-
-      <!-- TAB 1: Taiwan Bike Lane Finder -->
-      <div id="panel-bikelane" class="space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 bg-mint-50/80 p-5 rounded-2xl border border-mint-200">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="https://toaf.org.tw/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-5 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <h3 class="text-xl font-extrabold text-slate-900">Find the Most Suitable Cycling Routes in Taiwan</h3>
-            <p class="text-base text-slate-600">Filter by riding style or region to view distance, difficulty, and estimated CO₂ saved vs. driving.</p>
+            <p class="text-xs font-extrabold text-mint-700">Taiwan Coastal Forest</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Tse-Xin Organic Agriculture Foundation</h3>
+            <p class="text-sm text-slate-600 mt-2">Supports coastal reforestation and tree care across Taiwan.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="filterBikeLanes('all')" class="lane-filter-btn px-4 py-2 rounded-xl bg-mint-600 text-white font-bold text-sm">All Routes</button>
-            <button type="button" onclick="filterBikeLanes('commute')" class="lane-filter-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 font-bold text-sm">City Commute</button>
-            <button type="button" onclick="filterBikeLanes('scenic')" class="lane-filter-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 font-bold text-sm">Scenic Leisure</button>
-            <button type="button" onclick="filterBikeLanes('challenge')" class="lane-filter-btn px-4 py-2 rounded-xl bg-white text-slate-700 border border-slate-200 font-bold text-sm">Long Distance</button>
-          </div>
-        </div>
-
-        <div id="bike-lanes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Injected by JS -->
-        </div>
-      </div>
-
-      <!-- TAB 2: YouBike Rental Guide -->
-      <div id="panel-youbike" class="hidden space-y-6">
-        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Step-by-Step Guide: How to Rent a YouBike 2.0</h3>
-            <p class="text-base text-slate-700 mt-1">Choose your preferred unlocking method below to see the exact rental & return workflow.</p>
-          </div>
-          <div class="flex bg-white p-1.5 rounded-xl border border-amber-200 shrink-0">
-            <button type="button" id="yb-card-btn" onclick="setYouBikeMode('card')" class="px-4 py-2 rounded-lg bg-amber-500 text-white font-bold text-sm transition">
-              💳 EasyCard / iPASS
-            </button>
-            <button type="button" id="yb-app-btn" onclick="setYouBikeMode('app')" class="px-4 py-2 rounded-lg text-slate-700 font-bold text-sm transition">
-              📱 YouBike App QR
-            </button>
-          </div>
-        </div>
-
-        <div id="youbike-steps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Injected by JS -->
-        </div>
-
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-          <div class="text-base text-slate-700">
-            <strong>💡 Pro Tip for Taiwan Commuters:</strong> In Taipei, New Taipei, Taoyuan, and Kaohsiung, tapping your registered EasyCard gives you <strong>first 30 minutes free or subsidized</strong> when transferring to/from MRT or buses!
-          </div>
-          <span class="px-4 py-2 rounded-xl bg-mint-100 text-mint-800 font-bold text-sm">TPASS Commuter Pass Compatible</span>
-        </div>
-      </div>
-
-      <!-- TAB 3: Food Carbon Calculator -->
-      <div id="panel-food" class="hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7 space-y-4">
-            <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-5">
-              <h3 class="text-xl font-extrabold text-slate-900">Daily Diet Carbon Footprint Calculator</h3>
-              <p class="text-base text-slate-600 mt-1">Select the meals and drinks you had today to calculate your dietary CO₂ emissions.</p>
-            </div>
-            <div id="food-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- Injected by JS -->
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 bg-gradient-to-br from-amber-900 via-orange-900 to-slate-900 text-white rounded-3xl p-7 flex flex-col justify-between shadow-xl">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Daily Meal Summary</span>
-              <h3 class="text-2xl font-extrabold mt-1">Your Food & Combined CO₂</h3>
-
-              <div class="bg-white/10 border border-white/15 rounded-2xl p-5 my-5 text-center">
-                <p class="text-sm text-amber-100">Today's Diet Emissions</p>
-                <div class="flex items-baseline justify-center gap-2 mt-1">
-                  <span id="food-daily-co2" class="text-5xl font-extrabold text-amber-300">4.20</span>
-                  <span class="text-lg font-bold text-slate-200">kg CO₂</span>
-                </div>
-                <p id="food-annual-note" class="text-sm text-slate-300 mt-1">~1,533 kg CO₂ / year from meals</p>
-              </div>
-
-              <div class="bg-white/10 border border-white/15 rounded-2xl p-4 space-y-2 text-base">
-                <div class="flex justify-between">
-                  <span class="text-slate-300">Commute CO₂:</span>
-                  <span class="font-bold"><span id="combined-commute-co2">1.38</span> kg/day</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-slate-300">Food CO₂:</span>
-                  <span class="font-bold"><span id="combined-food-co2">4.20</span> kg/day</span>
-                </div>
-                <div class="border-t border-white/20 pt-2 flex justify-between text-lg font-extrabold text-mint-300">
-                  <span>Total Daily Footprint:</span>
-                  <span><span id="combined-total-co2">5.58</span> kg/day</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-5 bg-white/10 rounded-2xl p-4 text-sm text-amber-100">
-              🌱 <strong>Diet Swap Insight:</strong> Swapping just one beef meal per week for plant-based protein or chicken saves ~<strong>330 kg CO₂</strong> a year—equal to 28 mature trees!
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: Tree Planting Volunteers & Donations -->
-    <section id="action-trees" class="scroll-mt-24 glass-card rounded-3xl shadow-xl shadow-mint-900/5 border border-mint-200/80 p-6 sm:p-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-mint-700 bg-mint-100 px-3 py-1 rounded-full">Module 05 · Real-World Climate Action</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-            Turn Awareness into Action: Plant Trees & Volunteer
-          </h2>
-          <p class="text-base text-slate-600 mt-1 max-w-2xl">
-            Want to offset the <strong id="action-trees-count" class="text-mint-700">42.0 trees</strong> needed for your annual commute? Join local coastal reforestation volunteers in Taiwan or donate to verified global tree-planting initiatives.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <a href="https://toaf.org.tw/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-6 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-extrabold text-mint-700 bg-mint-50 px-2.5 py-1 rounded-md">🇹🇼 Taiwan Coastal Forest</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-3 group-hover:text-mint-700">Tse-Xin Organic Agriculture Foundation (慈心種樹)</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Supports coastal windbreak reforestation across Taiwan's shorelines to protect habitats and sequester carbon.</p>
-          </div>
-          <span class="mt-4 inline-flex items-center text-sm font-extrabold text-mint-600">Visit & Support →</span>
+          <span class="mt-4 text-sm font-extrabold text-mint-600">Visit Website →</span>
         </a>
 
-        <a href="https://e-info.org.tw/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-6 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <a href="https://e-info.org.tw/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-5 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="text-xs font-extrabold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">🇹🇼 Taiwan Habitat Volunteer</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-3 group-hover:text-mint-700">Taiwan Environmental Information Assoc. (環境資訊協會)</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Join weekend eco-working holidays, forest restoration, and local biodiversity conservation in Taiwan.</p>
+            <p class="text-xs font-extrabold text-teal-700">Taiwan Eco Volunteers</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Taiwan Environmental Information Assoc.</h3>
+            <p class="text-sm text-slate-600 mt-2">Habitat restoration, conservation volunteering, and eco-working holidays.</p>
           </div>
-          <span class="mt-4 inline-flex items-center text-sm font-extrabold text-mint-600">Volunteer Opportunities →</span>
+          <span class="mt-4 text-sm font-extrabold text-mint-600">Visit Website →</span>
         </a>
 
-        <a href="https://onetreeplanted.org/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-6 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <a href="https://onetreeplanted.org/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-5 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="text-xs font-extrabold text-skysoft-700 bg-skysoft-50 px-2.5 py-1 rounded-md">🌍 Global Reforestation</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-3 group-hover:text-mint-700">One Tree Planted</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Simple $1 = 1 Tree global reforestation charity restoring forests across Asia-Pacific, North America, and Europe.</p>
+            <p class="text-xs font-extrabold text-skysoft-600">Global Reforestation</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">One Tree Planted</h3>
+            <p class="text-sm text-slate-600 mt-2">Donate to plant trees in forest restoration projects worldwide.</p>
           </div>
-          <span class="mt-4 inline-flex items-center text-sm font-extrabold text-mint-600">Plant a Tree ($1) →</span>
+          <span class="mt-4 text-sm font-extrabold text-mint-600">Visit Website →</span>
         </a>
 
-        <a href="https://teamtrees.org/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-6 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
+        <a href="https://teamtrees.org/" target="_blank" rel="noopener noreferrer" class="bg-white rounded-2xl p-5 border border-mint-200 hover:border-mint-500 shadow-sm hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">🌱 Youth Climate Movement</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-3 group-hover:text-mint-700">#TeamTrees (Arbor Day Foundation)</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Collaborates with the Arbor Day Foundation to plant high-survival native trees in areas of greatest ecological need.</p>
+            <p class="text-xs font-extrabold text-emerald-700">Global Tree Campaign</p>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">#TeamTrees</h3>
+            <p class="text-sm text-slate-600 mt-2">Partnering with the Arbor Day Foundation to plant trees globally.</p>
           </div>
-          <span class="mt-4 inline-flex items-center text-sm font-extrabold text-mint-600">Donate Now →</span>
+          <span class="mt-4 text-sm font-extrabold text-mint-600">Visit Website →</span>
         </a>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-mint-200 py-10 text-slate-600">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm sm:text-base">
-      <div>
-        <p class="font-extrabold text-slate-900">EcoCommute Taiwan · Sustainable Mobility & Lifestyle Hub</p>
-        <p class="text-slate-500 mt-1">Emission factors reference Taiwan EPA, IEA, and IPCC lifecycle benchmarks for educational & personal planning.</p>
-      </div>
-      <div class="font-semibold text-mint-700">
-        Ride a Bike · Take the MRT · Eat Mindfully · Plant a Tree 🌿
-      </div>
-    </div>
+  <footer class="bg-white border-t border-mint-200 py-8 text-center text-sm sm:text-base text-slate-600">
+    EcoCommute · Commute & Ingredient CO₂ Calculator, Transport Comparison, Google Maps Bike Lanes & YouBike Guide
   </footer>
 
-  <!-- Floating AI Eco-Chatbot Widget -->
-  <div class="fixed bottom-5 right-5 z-50">
-    <!-- Chat Window -->
-    <div id="ai-chat-window" class="hidden mb-3 w-[340px] sm:w-[390px] bg-white rounded-3xl shadow-2xl border border-mint-200 overflow-hidden flex flex-col">
-      <div class="bg-gradient-to-r from-mint-600 to-teal-600 text-white px-5 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="text-xl">🤖</span>
-          <div>
-            <h4 class="font-extrabold text-base leading-tight">EcoBot AI Assistant</h4>
-            <p class="text-xs text-mint-100">Summarize data & answer eco questions</p>
-          </div>
-        </div>
-        <button type="button" onclick="toggleChat()" class="text-white/80 hover:text-white text-xl font-bold px-2">✕</button>
-      </div>
-
-      <div id="ai-chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 bg-mint-50/40 text-sm sm:text-base">
-        <div class="bg-white border border-mint-100 rounded-2xl p-3.5 shadow-sm text-slate-700">
-          Hi! I'm <strong>EcoBot</strong> 🌿. Ask me to summarize your current carbon footprint, compare vehicle models, or suggest ways to cut your commute & food CO₂!
-        </div>
-      </div>
-
-      <!-- Quick Prompt Chips -->
-      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
-        <button type="button" onclick="askPresetAI('Summarize my current carbon footprint')" class="shrink-0 text-xs font-bold bg-mint-100 text-mint-800 px-2.5 py-1.5 rounded-lg hover:bg-mint-200">
-          📊 Summarize My Data
-        </button>
-        <button type="button" onclick="askPresetAI('How much do I save with MRT vs Car?')" class="shrink-0 text-xs font-bold bg-skysoft-100 text-skysoft-800 px-2.5 py-1.5 rounded-lg hover:bg-skysoft-200">
-          🚇 MRT vs Car
-        </button>
-        <button type="button" onclick="askPresetAI('Give me 3 easy tips to lower CO2')" class="shrink-0 text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1.5 rounded-lg hover:bg-amber-200">
-          💡 Eco Tips
-        </button>
-      </div>
-
-      <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-        <input
-          type="text"
-          id="ai-chat-input"
-          placeholder="Ask about emissions, YouBike, diet..."
-          class="flex-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-mint-500"
-        />
-        <button type="submit" class="px-4 py-2.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white font-bold text-sm">
-          Send
-        </button>
-      </form>
-    </div>
-
-    <!-- Floating Toggle Button -->
-    <button
-      type="button"
-      onclick="toggleChat()"
-      class="ml-auto flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-mint-600 to-teal-600 hover:from-mint-700 hover:to-teal-700 text-white font-extrabold text-base shadow-xl shadow-mint-700/30 transition transform hover:scale-105"
-    >
-      <span class="text-xl">💬</span>
-      <span>Ask EcoBot AI</span>
-    </button>
-  </div>
-
   <script>
-    // 1. Transport Categories & Popular Vehicle Models Database
     const CATEGORIES = [
-      { id: 'bicycle', name: 'Bicycle / YouBike', factor: 0, lifecycleFactor: 16, color: 'bg-emerald-500', badge: 'Zero Tailpipe', icon: '🚲' },
-      { id: 'mrt', name: 'MRT / Metro', factor: 30, color: 'bg-sky-500', badge: 'Low Carbon Transit', icon: '🚇' },
-      { id: 'escooter', name: 'Electric Scooter', factor: 25, color: 'bg-teal-500', badge: 'Clean EV', icon: '⚡' },
-      { id: 'bus', name: 'City Bus', factor: 68, color: 'bg-indigo-500', badge: 'Shared Transit', icon: '🚌' },
-      { id: 'motorcycle', name: 'Gas Motorcycle', factor: 92, color: 'bg-amber-500', badge: 'Moderate', icon: '🛵' },
-      { id: 'car', name: 'Car / SUV', factor: 175, color: 'bg-rose-500', badge: 'High Carbon', icon: '🚗' }
+      { id: 'bicycle', name: 'Bicycle / YouBike', factor: 0, lifecycleFactor: 16, color: 'bg-emerald-500', icon: '🚲' },
+      { id: 'mrt', name: 'MRT / Metro', factor: 30, color: 'bg-sky-500', icon: '🚇' },
+      { id: 'escooter', name: 'Electric Scooter', factor: 25, color: 'bg-teal-500', icon: '⚡' },
+      { id: 'bus', name: 'City Bus', factor: 68, color: 'bg-indigo-500', icon: '🚌' },
+      { id: 'motorcycle', name: 'Gas Motorcycle', factor: 92, color: 'bg-amber-500', icon: '🛵' },
+      { id: 'car', name: 'Car / SUV', factor: 175, color: 'bg-rose-500', icon: '🚗' }
     ];
 
     const VEHICLE_MODELS = [
-      { id: 'youbike2', category: 'bicycle', name: 'YouBike 2.0 / City Bicycle', factor: 0, spec: 'Zero tailpipe emissions. Powered by human pedaling; ideal for 1–8 km urban trips.' },
-      { id: 'ebike_youbike', category: 'bicycle', name: 'YouBike 2.0E (Electric-Assist)', factor: 6, spec: 'Pedal-assist e-bike (~6 g CO₂/km grid electricity). Great for gentle slopes and longer rides.' },
-      { id: 'taipei_mrt', category: 'mrt', name: 'Taipei / Taoyuan / Kaohsiung MRT', factor: 30, spec: 'Average ~30 g CO₂/passenger-km based on Taiwan grid electricity & high rush-hour occupancy.' },
-      { id: 'gogoro_viva', category: 'escooter', name: 'Gogoro VIVA MIX / 2 Series (EV Scooter)', factor: 24, spec: 'Swappable battery electric scooter (~24 g CO₂/km indirect power generation; zero local exhaust).' },
-      { id: 'emoving_ez1', category: 'escooter', name: 'eMOVING EZ1 / Ionex i-One', factor: 25, spec: 'Lightweight urban electric scooter (~25 g CO₂/km). Quiet and zero tailpipe PM2.5.' },
-      { id: 'city_bus', category: 'bus', name: 'Taiwan Low-Floor City Bus (Diesel/Hybrid)', factor: 68, spec: 'Average ~68 g CO₂/passenger-km; electric city buses drop even lower to ~35 g/km.' },
-      { id: 'kymco_gp125', category: 'motorcycle', name: 'KYMCO GP 125 (125cc Commuter Scooter)', factor: 92, spec: 'Popular 125cc air-cooled scooter (~43 km/L fuel economy ≈ 92 g CO₂/km).' },
-      { id: 'sym_jetsl', category: 'motorcycle', name: 'SYM Jet SL / Yamaha Cygnus Gryphus 125', factor: 96, spec: 'Sporty 125cc water-cooled scooter (~41 km/L fuel economy ≈ 96 g CO₂/km).' },
-      { id: 'tesla_model3', category: 'car', name: 'Tesla Model 3 RWD (Electric Sedan)', factor: 65, spec: 'Pure battery EV charged on Taiwan power grid (~65 g CO₂/km indirect; 0 g tailpipe).' },
-      { id: 'prius_hybrid', category: 'car', name: 'Toyota Prius / Corolla Cross Hybrid', factor: 108, spec: 'Full hybrid system (~22 km/L fuel efficiency ≈ 108 g CO₂/km), cutting gas use by ~38%.' },
-      { id: 'corolla_altis', category: 'car', name: 'Toyota Corolla Altis 1.8 (Gasoline Sedan)', factor: 162, spec: 'Taiwan’s best-selling compact sedan (~14.5 km/L ≈ 162 g CO₂/km).' },
-      { id: 'honda_crv', category: 'car', name: 'Honda CR-V / Toyota RAV4 2.0 (Gasoline SUV)', factor: 215, spec: 'Mid-size family SUV (~11 km/L ≈ 215 g CO₂/km) due to heavier weight and aerodynamics.' }
+      { id: 'youbike2', category: 'bicycle', name: 'YouBike 2.0 Standard Bike', factor: 0, spec: 'Zero tailpipe emissions; great for short urban rides.' },
+      { id: 'youbike2e', category: 'bicycle', name: 'YouBike 2.0E Electric-Assist', factor: 6, spec: 'Around 6 g CO₂/km from charging; helpful on slopes.' },
+      { id: 'taipei_mrt', category: 'mrt', name: 'Taipei / Taoyuan / Kaohsiung MRT', factor: 30, spec: 'Average ~30 g CO₂ per passenger-km with high transit ridership.' },
+      { id: 'gogoro_viva', category: 'escooter', name: 'Gogoro VIVA MIX / 2 Series', factor: 24, spec: 'Swappable battery EV scooter (~24 g CO₂/km; zero tailpipe exhaust).' },
+      { id: 'emoving_ez1', category: 'escooter', name: 'eMOVING EZ1 / Ionex EV', factor: 25, spec: 'Lightweight electric scooter (~25 g CO₂/km).' },
+      { id: 'city_bus', category: 'bus', name: 'Urban City Bus', factor: 68, spec: 'Average ~68 g CO₂ per passenger-km.' },
+      { id: 'kymco_gp125', category: 'motorcycle', name: 'KYMCO GP 125 Scooter', factor: 92, spec: 'Popular 125cc gas scooter (~92 g CO₂/km).' },
+      { id: 'sym_jetsl', category: 'motorcycle', name: 'SYM Jet SL / Cygnus 125', factor: 96, spec: '125cc gas scooter (~96 g CO₂/km).' },
+      { id: 'tesla_m3', category: 'car', name: 'Tesla Model 3 (Electric)', factor: 65, spec: 'Battery EV (~65 g CO₂/km grid-based; zero tailpipe emissions).' },
+      { id: 'prius_hybrid', category: 'car', name: 'Toyota Prius / Corolla Cross Hybrid', factor: 108, spec: 'Hybrid sedan/crossover (~108 g CO₂/km), lower fuel use than gas cars.' },
+      { id: 'corolla_altis', category: 'car', name: 'Toyota Corolla Altis 1.8 (Gas)', factor: 162, spec: 'Compact gasoline sedan (~162 g CO₂/km).' },
+      { id: 'honda_crv', category: 'car', name: 'Honda CR-V / RAV4 2.0 (Gas SUV)', factor: 215, spec: 'Mid-size gasoline SUV (~215 g CO₂/km).' }
     ];
 
-    // 2. Taiwan Bike Lanes Data
+    // Popular ingredients (g CO2 per 100g)
+    const INGREDIENTS = [
+      { id: 'potato', name: 'Potatoes', icon: '🥔', gPer100g: 46, grams: 150, checked: true },
+      { id: 'cabbage', name: 'Cabbage', icon: '🥬', gPer100g: 35, grams: 150, checked: true },
+      { id: 'tomato', name: 'Tomatoes', icon: '🍅', gPer100g: 75, grams: 100, checked: true },
+      { id: 'rice', name: 'White Rice', icon: '🍚', gPer100g: 140, grams: 200, checked: false },
+      { id: 'egg', name: 'Eggs', icon: '🥚', gPer100g: 480, grams: 60, checked: false },
+      { id: 'chicken', name: 'Chicken Breast / Meat', icon: '🍗', gPer100g: 690, grams: 120, checked: false },
+      { id: 'pork', name: 'Pork', icon: '🥩', gPer100g: 1230, grams: 100, checked: false },
+      { id: 'beef', name: 'Beef', icon: '🐄', gPer100g: 6000, grams: 100, checked: false },
+      { id: 'tofu', name: 'Tofu', icon: '🧈', gPer100g: 200, grams: 100, checked: false }
+    ];
+
+    const CITY_CENTERS = {
+      all: { lat: 24.9500, lng: 121.2000, label: 'Taoyuan City Center (Default)' },
+      'Taoyuan City': { lat: 24.9936, lng: 121.3010, label: 'Taoyuan City Center' },
+      'Taipei City': { lat: 25.0330, lng: 121.5654, label: 'Taipei City Center' },
+      'New Taipei City': { lat: 25.0169, lng: 121.4628, label: 'New Taipei City Center' },
+      'Taichung City': { lat: 24.1477, lng: 120.6736, label: 'Taichung City Center' },
+      'Tainan City': { lat: 22.9998, lng: 120.2270, label: 'Tainan City Center' },
+      'Kaohsiung City': { lat: 22.6273, lng: 120.3014, label: 'Kaohsiung City Center' },
+      'Nantou County': { lat: 23.8527, lng: 120.9019, label: 'Sun Moon Lake, Nantou' },
+      'Yilan County': { lat: 24.7021, lng: 121.7377, label: 'Yilan City Center' }
+    };
+
     const BIKE_LANES = [
-      { title: 'Tamsui River Riverside Bikeway', region: 'Taipei / New Taipei', type: 'commute', distance: '22 km', difficulty: 'Easy · Flat', desc: 'Dedicated car-free riverside path connecting Dadaocheng Wharf to Tamsui Old Street with frequent YouBike stations.' },
-      { title: 'Dongfeng Bicycle Green Way', region: 'Taichung (Fengyuan–Dongshi)', type: 'scenic', distance: '12 km', difficulty: 'Easy · Shaded', desc: 'Converted historic railway line shaded by lush trees, crossing the Dajia River steel bridge.' },
-      { title: 'Sun Moon Lake Loop Trail', region: 'Nantou County', type: 'scenic', distance: '30 km', difficulty: 'Moderate · Rolling', desc: 'Ranked among the world’s most scenic cycling paths with lakeside boardwalks and breathtaking mountain views.' },
-      { title: 'Dongshan River Bikeway', region: 'Yilan County', type: 'scenic', distance: '14 km', difficulty: 'Easy · Family Friendly', desc: 'Flat, breezy embankment trail passing Water Park and Traditional Arts Center.' },
-      { title: 'Provincial Highway 1 (Cycling Route No. 1)', region: 'Island-Wide Taiwan', type: 'challenge', distance: '968 km', difficulty: 'Challenging · Multi-day', desc: 'Taiwan’s official round-island cycling network with clear signage, supply stations, and bike-friendly hostels.' },
-      { title: 'Kaohsiung Love River & Harbor Line', region: 'Kaohsiung City', type: 'commute', distance: '15 km', difficulty: 'Easy · Urban', desc: 'Connects Lotus Pond, Love River, and Pier-2 Art Center seamlessly alongside LRT and MRT stations.' }
+      { name: 'Xinwu Green Corridor Bikeway', city: 'Taoyuan City', lengthKm: 4.2, lat: 25.0042, lng: 121.0365, desc: 'Shaded coastal casuarina trail with flat riding.' },
+      { name: 'Dahan River Bikeway (Taoyuan)', city: 'Taoyuan City', lengthKm: 18.0, lat: 24.9378, lng: 121.2756, desc: 'Riverside path linking parks and bridges.' },
+      { name: 'Tamsui River Left Bank Bikeway', city: 'New Taipei City', lengthKm: 15.0, lat: 25.1618, lng: 121.3982, desc: 'Scenic riverfront route between Bali and Tamsui.' },
+      { name: 'Taipei Riverside Bikeway (Dadaocheng)', city: 'Taipei City', lengthKm: 12.0, lat: 25.0566, lng: 121.5094, desc: 'Flat urban riverside path with easy YouBike access.' },
+      { name: 'Dongfeng Bicycle Green Way', city: 'Taichung City', lengthKm: 12.0, lat: 24.2545, lng: 120.7358, desc: 'Tree-lined former railway trail with gentle grades.' },
+      { name: 'Sun Moon Lake Loop Bikeway', city: 'Nantou County', lengthKm: 30.0, lat: 23.8527, lng: 120.9019, desc: 'Lakeside trail and over-water path with mountain views.' },
+      { name: 'Dongshan River Bikeway', city: 'Yilan County', lengthKm: 14.0, lat: 24.6754, lng: 121.7875, desc: 'Breezy river embankment trail in Yilan.' },
+      { name: 'Kaohsiung Love River & Harbor Bikeway', city: 'Kaohsiung City', lengthKm: 15.0, lat: 22.6203, lng: 120.2817, desc: 'Connects Love River, Pier-2, and harborfront.' },
+      { name: 'Anping Canal Bikeway', city: 'Tainan City', lengthKm: 10.0, lat: 22.9998, lng: 120.1650, desc: 'Canal-side cycling path near historic Anping.' }
     ];
 
-    // 3. YouBike Rental Steps
     const YOUBIKE_STEPS = {
       card: [
-        { step: 'Step 01', title: 'Register Your Card', desc: 'Bind your EasyCard or iPASS on the YouBike App or kiosk using your Taiwan mobile number (one-time setup).' },
-        { step: 'Step 02', title: 'Check Tires & Saddle', desc: 'Press the tires, test brakes, and adjust seat height before unlocking. Rotate seat backwards if bike needs repair.' },
-        { step: 'Step 03', title: 'Tap Card to Unlock', desc: 'Press the start button on the dock/handlebar screen and tap your card on the sensor until it flashes green.' },
-        { step: 'Step 04', title: 'Push In & Tap to Return', desc: 'Slide the front wheel firmly into any empty dock, wait for the blue light, and tap your card to complete payment.' }
+        { step: 'Step 1', title: 'Link Your Card', desc: 'Register your EasyCard or iPASS with your phone number on the YouBike App or station kiosk.' },
+        { step: 'Step 2', title: 'Check the Bike', desc: 'Test brakes, check tire pressure, and adjust saddle height before riding.' },
+        { step: 'Step 3', title: 'Tap Card to Unlock', desc: 'Tap your card on the bike dock reader until the indicator turns green and unlocks.' },
+        { step: 'Step 4', title: 'Dock & Tap to Return', desc: 'Push the front wheel firmly into an empty dock and tap your card again to finish.' }
       ],
       app: [
-        { step: 'Step 01', title: 'Download YouBike App', desc: 'Install the official YouBike 2.0 App, sign up, and add a payment method (LINE Pay or credit card).' },
-        { step: 'Step 02', title: 'Locate Nearby Stations', desc: 'Check real-time bike availability and empty return docks on the live GPS map.' },
-        { step: 'Step 03', title: 'Scan QR Code on Bike', desc: 'Press the handlebar wake button, open "Scan to Rent" in the App, and scan the QR code to unlock.' },
-        { step: 'Step 04', title: 'Dock & Confirm on App', desc: 'Push the bike into an empty dock until locked; your App automatically ends the trip and sends a receipt.' }
+        { step: 'Step 1', title: 'Open YouBike App', desc: 'Sign in, verify your payment method, and check nearby bikes and open docks.' },
+        { step: 'Step 2', title: 'Wake the Bike', desc: 'Press the control button on the bike to wake the display and QR reader.' },
+        { step: 'Step 3', title: 'Scan QR Code', desc: 'Use "Scan to Rent" in the App to scan the bike QR code and unlock.' },
+        { step: 'Step 4', title: 'Return & Confirm', desc: 'Dock the bike securely and confirm trip completion on your App.' }
       ]
     };
 
-    // 4. Food Carbon Items
-    const FOOD_ITEMS = [
-      { id: 'beef_noodle', name: 'Braised Beef Noodle Soup (牛肉麵)', co2: 3.8, category: 'High Meat', selected: true },
-      { id: 'chicken_bento', name: 'Fried Chicken Bento (雞腿便當)', co2: 1.4, category: 'Poultry', selected: false },
-      { id: 'pork_rice', name: 'Braised Pork Rice + Egg (滷肉飯+蛋)', co2: 1.6, category: 'Pork', selected: false },
-      { id: 'veggie_box', name: 'Taiwanese Veggie Buffet (自助餐蔬食)', co2: 0.4, category: 'Plant-Based', selected: true },
-      { id: 'boba_tea', name: 'Pearl Milk Tea (珍珠奶茶)', co2: 0.55, category: 'Drink', selected: false },
-      { id: 'oat_latte', name: 'Oat Milk Latte (燕麥拿鐵)', co2: 0.25, category: 'Low-Carbon Drink', selected: false }
-    ];
-
-    // 5. Carpool Matches Data
-    const CARPOOL_RIDES = [
-      { driver: 'Alex Chen · Toyota Prius Hybrid', corridor: 'taoyuan', route: 'Pingzhen / Zhongli → Taipei Xinyi', time: '07:40 AM', seats: 2, co2Saved: '2.9 kg/person' },
-      { driver: 'Mei-Ling Lin · Tesla Model 3', corridor: 'newtaipei', route: 'Banqiao MRT → Neihu Tech Park', time: '08:15 AM', seats: 3, co2Saved: '2.1 kg/person' },
-      { driver: 'Kevin Wang · Honda Civic e:HEV', corridor: 'taichung', route: 'Taichung HSR → Central Science Park', time: '08:00 AM', seats: 2, co2Saved: '1.8 kg/person' }
-    ];
-
-    let appState = {
+    let state = {
       categoryId: 'motorcycle',
       modelId: 'kymco_gp125',
       distanceKm: 15,
       includeBikeLifecycle: false,
-      youbikeMode: 'card'
+      youbikeMode: 'card',
+      userLat: 24.9500,
+      userLng: 121.2000,
+      isGpsLocated: false
     };
 
-    function getCurrentFactor() {
-      const model = VEHICLE_MODELS.find(m => m.id === appState.modelId) || VEHICLE_MODELS[0];
-      if (model.id === 'youbike2' && appState.includeBikeLifecycle) {
-        return 16;
-      }
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = deg => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getCurrentTransportFactor() {
+      const model = VEHICLE_MODELS.find(m => m.id === state.modelId) || VEHICLE_MODELS[0];
+      if (model.id === 'youbike2' && state.includeBikeLifecycle) return 16;
       return model.factor;
     }
 
     function renderCategories() {
-      const grid = document.getElementById('vehicle-grid');
-      grid.innerHTML = CATEGORIES.map(cat => {
-        const active = cat.id === appState.categoryId;
+      document.getElementById('vehicle-grid').innerHTML = CATEGORIES.map(cat => {
+        const active = cat.id === state.categoryId;
         return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.id}')"
-            class="p-4 rounded-2xl border-2 text-left transition flex items-center gap-3 ${
-              active
-                ? 'border-mint-600 bg-mint-50 shadow-md ring-2 ring-mint-500/20'
-                : 'border-slate-200 bg-white hover:border-mint-400'
-            }"
-          >
-            <span class="text-2xl">${cat.icon}</span>
-            <div>
-              <p class="font-extrabold text-base text-slate-900 leading-tight">${cat.name}</p>
-              <p class="text-xs font-semibold ${active ? 'text-mint-700' : 'text-slate-500'} mt-0.5">~${cat.factor} g/km</p>
-            </div>
+          <button type="button" onclick="selectCategory('${cat.id}')" class="p-3 rounded-xl border-2 text-left transition ${
+            active ? 'border-mint-600 bg-mint-50 shadow-sm' : 'border-slate-200 bg-white hover:border-mint-300'
+          }">
+            <div class="text-xl">${cat.icon}</div>
+            <div class="font-extrabold text-sm text-slate-900 mt-1">${cat.name}</div>
+            <div class="text-xs font-bold ${active ? 'text-mint-700' : 'text-slate-500'}">~${cat.factor} g/km</div>
           </button>
         `;
       }).join('');
     }
 
-    function populateModelDropdown(categoryId) {
+    function populateModelDropdown(catId) {
       const select = document.getElementById('model-select');
-      const filtered = VEHICLE_MODELS.filter(m => m.category === categoryId);
-      select.innerHTML = filtered.map(m =>
-        `<option value="${m.id}">${m.name} (${m.factor} g CO₂/km)</option>`
-      ).join('');
-      if (filtered.length > 0) {
-        appState.modelId = filtered[0].id;
-      }
-      updateModelSpecNote();
+      const models = VEHICLE_MODELS.filter(m => m.category === catId);
+      select.innerHTML = models.map(m => `<option value="${m.id}">${m.name} (${m.factor} g/km)</option>`).join('');
+      if (models.length) state.modelId = models[0].id;
+      updateModelSpec();
     }
 
-    function updateModelSpecNote() {
-      const model = VEHICLE_MODELS.find(m => m.id === appState.modelId);
-      if (model) {
-        document.getElementById('model-spec-note').innerHTML = `<strong>Model Info:</strong> ${model.spec}`;
-      }
+    function updateModelSpec() {
+      const m = VEHICLE_MODELS.find(item => item.id === state.modelId);
+      if (m) document.getElementById('model-spec-note').textContent = m.spec;
     }
 
     function selectCategory(catId) {
-      appState.categoryId = catId;
+      state.categoryId = catId;
       renderCategories();
       populateModelDropdown(catId);
-      updateAllCalculations();
+      updateTransportAndComparison();
     }
 
-    function updateAllCalculations() {
-      const model = VEHICLE_MODELS.find(m => m.id === appState.modelId) || VEHICLE_MODELS[0];
-      const factor = getCurrentFactor();
-      const km = Math.max(0, Number(appState.distanceKm) || 0);
-
-      const dailyGrams = km * factor;
-      const dailyKg = dailyGrams / 1000;
-      const monthlyKg = dailyKg * 30;
+    function updateTransportAndComparison() {
+      const factor = getCurrentTransportFactor();
+      const km = Math.max(0, Number(state.distanceKm) || 0);
+      const dailyKg = (km * factor) / 1000;
       const yearlyKg = dailyKg * 365;
       const trees = yearlyKg / 12;
 
-      document.getElementById('selected-factor-badge').textContent = `Factor: ${factor} g CO₂/km`;
-      document.getElementById('result-vehicle-title').textContent = `${model.name.split('(')[0].trim()} · ${km} km/day`;
+      document.getElementById('selected-factor-badge').textContent = `${factor} g CO₂/km`;
       document.getElementById('daily-co2').textContent = dailyKg.toFixed(2);
-      document.getElementById('daily-grams-note').textContent = `${Math.round(dailyGrams).toLocaleString()} grams of CO₂ per day`;
-      document.getElementById('monthly-co2').textContent = monthlyKg.toFixed(1);
       document.getElementById('yearly-co2').textContent = yearlyKg.toFixed(1);
       document.getElementById('trees-needed').textContent = trees.toFixed(1);
-      document.getElementById('action-trees-count').textContent = `${trees.toFixed(1)} trees`;
-
-      // Badge color
-      const impactTag = document.getElementById('impact-tag');
-      if (factor <= 30) {
-        impactTag.textContent = 'Eco-Friendly';
-        impactTag.className = 'px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 shrink-0';
-      } else if (factor <= 108) {
-        impactTag.textContent = 'Moderate';
-        impactTag.className = 'px-3.5 py-1.5 rounded-full text-sm font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30 shrink-0';
-      } else {
-        impactTag.textContent = 'High Carbon';
-        impactTag.className = 'px-3.5 py-1.5 rounded-full text-sm font-bold bg-rose-400/20 text-rose-200 border border-rose-300/30 shrink-0';
-      }
-
-      // Sync km labels
       document.getElementById('comp-km-label').textContent = `${km} km / day`;
-      document.querySelectorAll('.sync-km').forEach(el => el.textContent = km);
 
-      // Savings vs Car (175 g/km)
-      const carDailyKg = (km * 175) / 1000;
-      const bikeFactor = appState.includeBikeLifecycle ? 16 : 0;
-      const bikeDailyKg = (km * bikeFactor) / 1000;
-      const mrtDailyKg = (km * 30) / 1000;
-
-      const saveBikeDaily = Math.max(0, carDailyKg - bikeDailyKg);
-      const saveMrtDaily = Math.max(0, carDailyKg - mrtDailyKg);
-
-      document.getElementById('save-bike-daily').textContent = saveBikeDaily.toFixed(2);
-      document.getElementById('save-bike-yearly').textContent = (saveBikeDaily * 365).toFixed(1);
-      document.getElementById('save-mrt-daily').textContent = saveMrtDaily.toFixed(2);
-      document.getElementById('save-mrt-yearly').textContent = (saveMrtDaily * 365).toFixed(1);
-
-      // Highlight preset buttons
       document.querySelectorAll('.preset-km-btn').forEach(btn => {
         const bKm = parseFloat(btn.getAttribute('data-km'));
         btn.className = bKm === km
-          ? 'preset-km-btn px-3.5 py-1.5 text-sm font-bold rounded-xl border bg-mint-600 text-white border-mint-600'
-          : 'preset-km-btn px-3.5 py-1.5 text-sm font-bold rounded-xl border bg-white text-slate-700 border-slate-200 hover:border-mint-500';
+          ? 'preset-km-btn px-3 py-1 text-xs sm:text-sm font-bold rounded-lg border bg-mint-600 text-white border-mint-600'
+          : 'preset-km-btn px-3 py-1 text-xs sm:text-sm font-bold rounded-lg border bg-white text-slate-700 border-slate-200 hover:border-mint-400';
       });
 
-      renderComparisonBars(km);
-      updateFoodAndCombined(dailyKg);
+      renderComparison(km);
+      updateIngredientsSummary();
     }
 
-    function renderComparisonBars(km) {
+    function renderComparison(km) {
       const maxDaily = Math.max(0.01, (km * 215) / 1000);
-      const container = document.getElementById('comparison-bars');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const f = (cat.id === 'bicycle' && appState.includeBikeLifecycle) ? 16 : cat.factor;
-        const dKg = (km * f) / 1000;
-        const yKg = dKg * 365;
-        const pct = km === 0 ? 0 : Math.min(100, Math.max(dKg > 0 ? 3 : 0, (dKg / maxDaily) * 100));
-        const isSelected = cat.id === appState.categoryId;
+      const barsEl = document.getElementById('comparison-bars');
+      const tableBody = document.getElementById('comparison-table-body');
 
+      barsEl.innerHTML = CATEGORIES.map(cat => {
+        const f = (cat.id === 'bicycle' && state.includeBikeLifecycle) ? 16 : cat.factor;
+        const dKg = (km * f) / 1000;
+        const pct = km === 0 ? 0 : Math.min(100, Math.max(dKg > 0 ? 3 : 0, (dKg / maxDaily) * 100));
         return `
-          <div class="p-4 rounded-2xl border ${isSelected ? 'bg-mint-50/90 border-mint-500 shadow-sm' : 'bg-white/80 border-slate-200'}">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">${cat.icon}</span>
-                <span class="font-extrabold text-base text-slate-900">${cat.name}</span>
-                <span class="text-sm text-slate-500">(${f} g/km)</span>
-                ${isSelected ? '<span class="text-xs font-extrabold bg-mint-600 text-white px-2.5 py-0.5 rounded-full">Selected</span>' : ''}
-              </div>
-              <div class="text-base font-extrabold text-slate-900">
-                ${dKg.toFixed(2)} kg/day <span class="text-sm font-normal text-slate-500">(${yKg.toFixed(0)} kg/yr)</span>
-              </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+            <div class="flex items-center justify-between text-sm sm:text-base font-bold mb-1.5">
+              <span>${cat.icon} ${cat.name} <span class="text-xs text-slate-500 font-normal">(${f} g/km)</span></span>
+              <span>${dKg.toFixed(2)} kg / day</span>
             </div>
-            <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full ${cat.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${cat.color} rounded-full transition-all duration-300" style="width:${pct}%"></div>
             </div>
           </div>
         `;
       }).join('');
-    }
 
-    // Eco-Route Planner Logic
-    function calculateEcoRoutes() {
-      const origin = document.getElementById('route-origin').value;
-      const dest = document.getElementById('route-dest').value;
-      const distances = {
-        'banqiao-taipei101': 14,
-        'banqiao-ntu': 10,
-        'zhongli-taipei101': 42,
-        'zhongli-ntu': 38,
-        'taichung_hsr-fengjia': 11,
-        'zuoying-pier2': 12
-      };
-      const km = distances[`${origin}-${dest}`] || 16;
-
-      const options = [
-        {
-          mode: '🚲 Bike / YouBike + MRT Feeder',
-          time: `${Math.round(km * 2.4 + 8)} mins`,
-          co2: ((km * 0.25) / 1000).toFixed(2),
-          tag: 'Lowest Carbon · Recommended',
-          style: 'bg-mint-50 border-mint-400 text-mint-900'
-        },
-        {
-          mode: '🚇 MRT / Express Rail Direct',
-          time: `${Math.round(km * 1.8 + 10)} mins`,
-          co2: ((km * 30) / 1000).toFixed(2),
-          tag: 'Fast & Low Emission',
-          style: 'bg-skysoft-50 border-skysoft-300 text-slate-900'
-        },
-        {
-          mode: '🚗 Solo Gasoline Car',
-          time: `${Math.round(km * 1.6 + 12)} mins`,
-          co2: ((km * 175) / 1000).toFixed(2),
-          tag: 'Highest Footprint',
-          style: 'bg-rose-50/70 border-rose-200 text-slate-800'
-        }
-      ];
-
-      document.getElementById('eco-route-results').innerHTML = options.map(opt => `
-        <div class="p-4 rounded-2xl border ${opt.style} flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wide opacity-80">${opt.tag}</span>
-            <p class="font-extrabold text-base mt-0.5">${opt.mode}</p>
-            <p class="text-sm opacity-75">Est. Distance: ${km} km · Time: ${opt.time}</p>
-          </div>
-          <div class="text-right">
-            <span class="text-xl font-extrabold">${opt.co2} kg</span>
-            <span class="block text-xs font-semibold opacity-75">CO₂ / trip</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // Carpool Matching Logic
-    function renderCarpoolList() {
-      const filter = document.getElementById('carpool-filter').value;
-      const list = filter === 'all' ? CARPOOL_RIDES : CARPOOL_RIDES.filter(r => r.corridor === filter);
-      document.getElementById('carpool-list').innerHTML = list.map((ride, idx) => `
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-base text-slate-900">${ride.driver}</span>
-            <span class="text-xs font-bold bg-mint-100 text-mint-800 px-2.5 py-1 rounded-full">${ride.seats} seats left</span>
-          </div>
-          <p class="text-sm text-slate-600">📍 ${ride.route} · ⏰ ${ride.time}</p>
-          <div class="flex items-center justify-between pt-1">
-            <span class="text-xs font-bold text-skysoft-700">Saves ~${ride.co2Saved}</span>
-            <button type="button" onclick="joinCarpool(${idx})" class="px-3.5 py-1.5 rounded-xl bg-mint-600 hover:bg-mint-700 text-white text-xs font-bold">
-              Request Seat
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function joinCarpool(idx) {
-      const toast = document.getElementById('carpool-toast');
-      toast.textContent = `✅ Carpool request sent to ${CARPOOL_RIDES[idx].driver.split('·')[0].trim()}!`;
-      toast.classList.remove('hidden');
-    }
-
-    function offerCarpoolRide() {
-      const toast = document.getElementById('carpool-toast');
-      toast.textContent = '🎉 Your commute corridor has been listed for nearby eco-commuters!';
-      toast.classList.remove('hidden');
-    }
-
-    // Hub Tabs (Bike Lane Finder, YouBike Guide, Food Calculator)
-    function switchHubTab(tabName) {
-      ['bikelane', 'youbike', 'food'].forEach(t => {
-        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.className = t === tabName
-          ? 'tab-btn-active px-6 py-3.5 rounded-2xl font-extrabold text-base transition border border-mint-600'
-          : 'bg-white text-slate-700 hover:bg-mint-50 px-6 py-3.5 rounded-2xl font-extrabold text-base transition border border-slate-200';
-      });
-    }
-
-    function filterBikeLanes(type) {
-      const lanes = type === 'all' ? BIKE_LANES : BIKE_LANES.filter(l => l.type === type);
-      document.getElementById('bike-lanes-grid').innerHTML = lanes.map(lane => {
-        const kmNum = parseInt(lane.distance, 10) || 15;
-        const saved = ((kmNum * 175) / 1000).toFixed(1);
+      tableBody.innerHTML = CATEGORIES.map(cat => {
+        const f = (cat.id === 'bicycle' && state.includeBikeLifecycle) ? 16 : cat.factor;
+        const dKg = (km * f) / 1000;
+        const mKg = dKg * 30;
+        const yKg = dKg * 365;
         return `
-          <div class="bg-white rounded-2xl p-6 border border-mint-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-extrabold uppercase bg-mint-100 text-mint-800 px-2.5 py-1 rounded-full">${lane.region}</span>
-                <span class="text-xs font-bold text-slate-500">${lane.difficulty}</span>
+          <tr class="hover:bg-mint-50/50">
+            <td class="py-3 px-4 font-bold text-slate-900">${cat.icon} ${cat.name}</td>
+            <td class="py-3 px-4">${f} g/km</td>
+            <td class="py-3 px-4 font-bold">${dKg.toFixed(2)} kg</td>
+            <td class="py-3 px-4">${mKg.toFixed(1)} kg</td>
+            <td class="py-3 px-4 font-bold text-mint-800">${yKg.toFixed(1)} kg</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderIngredients() {
+      document.getElementById('ingredient-list').innerHTML = INGREDIENTS.map((item, idx) => {
+        const generatedGrams = item.checked ? Math.round((item.grams / 100) * item.gPer100g) : 0;
+        return `
+          <div class="p-3.5 rounded-2xl border ${item.checked ? 'bg-amber-50/80 border-amber-300' : 'bg-white border-slate-200'} flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+            <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-[160px]">
+              <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleIngredient(${idx}, this.checked)" class="w-5 h-5 accent-amber-600 rounded" />
+              <span class="text-xl">${item.icon}</span>
+              <div>
+                <p class="font-extrabold text-base text-slate-900">${item.name}</p>
+                <p class="text-xs text-slate-500">${item.gPer100g} g CO₂ per 100g</p>
               </div>
-              <h4 class="text-lg font-extrabold text-slate-900">${lane.title}</h4>
-              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${lane.desc}</p>
+            </label>
+
+            <div class="flex items-center gap-2">
+              <input type="number" min="0" max="2000" step="10" value="${item.grams}" onchange="updateIngredientGrams(${idx}, this.value)" class="w-20 border border-slate-300 rounded-lg px-2 py-1 text-right font-bold text-sm bg-white" />
+              <span class="text-xs font-bold text-slate-500">g</span>
+              <span class="min-w-[86px] text-right font-extrabold text-sm ${item.checked ? 'text-amber-800' : 'text-slate-400'}">
+                ${generatedGrams} g CO₂
+              </span>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-sm font-bold">
-              <span class="text-slate-700">📏 ${lane.distance}</span>
-              <span class="text-mint-700">Saves ~${saved} kg CO₂ vs car</span>
+          </div>
+        `;
+      }).join('');
+      updateIngredientsSummary();
+    }
+
+    function toggleIngredient(idx, checked) {
+      INGREDIENTS[idx].checked = checked;
+      renderIngredients();
+    }
+
+    function updateIngredientGrams(idx, val) {
+      const g = Math.max(0, Number(val) || 0);
+      INGREDIENTS[idx].grams = g;
+      renderIngredients();
+    }
+
+    function updateIngredientsSummary() {
+      const totalGrams = INGREDIENTS.reduce((sum, item) => {
+        if (!item.checked) return sum;
+        return sum + (item.grams / 100) * item.gPer100g;
+      }, 0);
+      const totalKg = totalGrams / 1000;
+      const transportDailyKg = ((Number(state.distanceKm) || 0) * getCurrentTransportFactor()) / 1000;
+
+      document.getElementById('food-total-grams').textContent = Math.round(totalGrams).toLocaleString();
+      document.getElementById('food-total-kg').textContent = `(${totalKg.toFixed(2)} kg)`;
+      document.getElementById('combined-daily-kg').textContent = `${(transportDailyKg + totalKg).toFixed(2)} kg CO₂/day`;
+    }
+
+    function updateMapIframe(lat, lng) {
+      document.getElementById('google-map-frame').src = `https://maps.google.com/maps?q=${lat},${lng}&z=12&output=embed`;
+      document.getElementById('google-maps-current-link').href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      document.getElementById('location-coords-text').textContent = `Coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+    }
+
+    function onCityOrLocationChange() {
+      const city = document.getElementById('city-select').value;
+      if (!state.isGpsLocated) {
+        const center = CITY_CENTERS[city] || CITY_CENTERS.all;
+        state.userLat = center.lat;
+        state.userLng = center.lng;
+        document.getElementById('location-status-text').textContent = `Using ${center.label} as reference point`;
+        updateMapIframe(state.userLat, state.userLng);
+      }
+      renderBikeLanes();
+    }
+
+    function locateUserWithGPS() {
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported in this browser; using selected city center.');
+        return;
+      }
+      document.getElementById('location-status-text').textContent = 'Locating your GPS position...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          state.userLat = pos.coords.latitude;
+          state.userLng = pos.coords.longitude;
+          state.isGpsLocated = true;
+          document.getElementById('location-status-text').textContent = 'Live GPS position active';
+          updateMapIframe(state.userLat, state.userLng);
+          renderBikeLanes();
+        },
+        () => {
+          document.getElementById('location-status-text').textContent = 'GPS permission denied; using selected city center';
+          renderBikeLanes();
+        }
+      );
+    }
+
+    function renderBikeLanes() {
+      const city = document.getElementById('city-select').value;
+      const list = city === 'all' ? BIKE_LANES : BIKE_LANES.filter(l => l.city === city);
+
+      document.getElementById('bike-lanes-grid').innerHTML = list.map(lane => {
+        const distKm = haversineKm(state.userLat, state.userLng, lane.lat, lane.lng);
+        const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${state.userLat},${state.userLng}&destination=${lane.lat},${lane.lng}&travelmode=bicycling`;
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-mint-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold bg-mint-100 text-mint-800 px-2.5 py-1 rounded-full">${lane.city}</span>
+                <span class="text-sm font-extrabold text-skysoft-600">📍 ${distKm.toFixed(1)} km away</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-2.5">${lane.name}</h3>
+              <p class="text-sm text-slate-600 mt-1">${lane.desc}</p>
+              <p class="text-xs font-bold text-slate-500 mt-2">Trail Length: ${lane.lengthKm} km</p>
             </div>
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-4 rounded-xl bg-skysoft-50 hover:bg-skysoft-100 text-skysoft-600 border border-skysoft-200 font-bold text-sm transition">
+              Google Maps Directions ↗
+            </a>
           </div>
         `;
       }).join('');
     }
 
     function setYouBikeMode(mode) {
-      appState.youbikeMode = mode;
+      state.youbikeMode = mode;
       document.getElementById('yb-card-btn').className = mode === 'card'
-        ? 'px-4 py-2 rounded-lg bg-amber-500 text-white font-bold text-sm transition'
-        : 'px-4 py-2 rounded-lg text-slate-700 font-bold text-sm transition';
+        ? 'px-4 py-2 rounded-lg bg-amber-500 text-white font-bold text-sm'
+        : 'px-4 py-2 rounded-lg text-slate-700 font-bold text-sm';
       document.getElementById('yb-app-btn').className = mode === 'app'
-        ? 'px-4 py-2 rounded-lg bg-amber-500 text-white font-bold text-sm transition'
-        : 'px-4 py-2 rounded-lg text-slate-700 font-bold text-sm transition';
+        ? 'px-4 py-2 rounded-lg bg-amber-500 text-white font-bold text-sm'
+        : 'px-4 py-2 rounded-lg text-slate-700 font-bold text-sm';
 
-      const steps = YOUBIKE_STEPS[mode];
-      document.getElementById('youbike-steps-grid').innerHTML = steps.map(s => `
+      document.getElementById('youbike-steps-grid').innerHTML = YOUBIKE_STEPS[mode].map(s => `
         <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm">
-          <span class="inline-block text-xs font-extrabold uppercase bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg mb-2">${s.step}</span>
-          <h4 class="text-lg font-extrabold text-slate-900">${s.title}</h4>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${s.desc}</p>
+          <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-lg">${s.step}</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-2.5">${s.title}</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${s.desc}</p>
         </div>
       `).join('');
     }
 
-    function renderFoodItems() {
-      const grid = document.getElementById('food-items-grid');
-      grid.innerHTML = FOOD_ITEMS.map((item, index) => `
-        <button
-          type="button"
-          onclick="toggleFoodItem(${index})"
-          class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between gap-3 ${
-            item.selected
-              ? 'border-amber-500 bg-amber-50/90 shadow-sm'
-              : 'border-slate-200 bg-white hover:border-amber-300'
-          }"
-        >
-          <div>
-            <p class="font-extrabold text-base text-slate-900">${item.name}</p>
-            <p class="text-xs font-semibold text-slate-500 mt-0.5">${item.category} · ${item.co2.toFixed(2)} kg CO₂</p>
-          </div>
-          <span class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm ${
-            item.selected ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-400'
-          }">
-            ${item.selected ? '✓' : '+'}
-          </span>
-        </button>
-      `).join('');
-    }
-
-    function toggleFoodItem(idx) {
-      FOOD_ITEMS[idx].selected = !FOOD_ITEMS[idx].selected;
-      renderFoodItems();
-      const commuteDaily = (appState.distanceKm * getCurrentFactor()) / 1000;
-      updateFoodAndCombined(commuteDaily);
-    }
-
-    function updateFoodAndCombined(commuteDailyKg) {
-      const foodDaily = FOOD_ITEMS.filter(i => i.selected).reduce((sum, i) => sum + i.co2, 0);
-      const totalDaily = commuteDailyKg + foodDaily;
-
-      document.getElementById('food-daily-co2').textContent = foodDaily.toFixed(2);
-      document.getElementById('food-annual-note').textContent = `~${Math.round(foodDaily * 365).toLocaleString()} kg CO₂ / year from meals`;
-      document.getElementById('combined-commute-co2').textContent = commuteDailyKg.toFixed(2);
-      document.getElementById('combined-food-co2').textContent = foodDaily.toFixed(2);
-      document.getElementById('combined-total-co2').textContent = totalDaily.toFixed(2);
-    }
-
-    // AI Chatbot Logic (Context-Aware Local Summary & Q&A)
-    function toggleChat() {
-      document.getElementById('ai-chat-window').classList.toggle('hidden');
-    }
-
-    function appendChatMessage(text, isUser = false) {
-      const box = document.getElementById('ai-chat-messages');
-      const div = document.createElement('div');
-      div.className = isUser
-        ? 'ml-8 bg-mint-600 text-white rounded-2xl p-3.5 shadow-sm'
-        : 'mr-4 bg-white border border-mint-100 rounded-2xl p-3.5 shadow-sm text-slate-700';
-      div.innerHTML = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function generateAIResponse(query) {
-      const q = query.toLowerCase();
-      const model = VEHICLE_MODELS.find(m => m.id === appState.modelId);
-      const factor = getCurrentFactor();
-      const km = appState.distanceKm;
-      const dailyCommute = ((km * factor) / 1000).toFixed(2);
-      const yearlyCommute = ((km * factor * 365) / 1000).toFixed(1);
-      const foodDaily = FOOD_ITEMS.filter(i => i.selected).reduce((s, i) => s + i.co2, 0).toFixed(2);
-
-      if (q.includes('summary') || q.includes('summarize') || q.includes('data') || q.includes('footprint')) {
-        return `📊 <strong>Your Current Summary:</strong><br>• Vehicle: <strong>${model.name}</strong> (${factor} g/km)<br>• Distance: <strong>${km} km/day</strong> → <strong>${dailyCommute} kg CO₂/day</strong> (${yearlyCommute} kg/yr)<br>• Daily Meals: <strong>${foodDaily} kg CO₂/day</strong><br>• Combined Total: <strong>${(parseFloat(dailyCommute) + parseFloat(foodDaily)).toFixed(2)} kg CO₂/day</strong>.`;
-      }
-      if (q.includes('mrt') || q.includes('bike') || q.includes('save')) {
-        const saveBike = (((km * 175) / 1000) * 365).toFixed(0);
-        const saveMrt = (((km * (175 - 30)) / 1000) * 365).toFixed(0);
-        return `🚇🚲 For <strong>${km} km/day</strong>, switching from a standard car saves <strong>${saveBike} kg CO₂/year</strong> by biking or <strong>${saveMrt} kg CO₂/year</strong> by taking the MRT!`;
-      }
-      if (q.includes('youbike')) {
-        return `🚲 To rent a <strong>YouBike 2.0</strong>: 1) Bind your EasyCard/iPASS in the YouBike App, 2) Check brakes & tires, 3) Tap your card on the dock sensor, and 4) Push firmly into an empty dock and tap again to return.`;
-      }
-      if (q.includes('tip') || q.includes('lower') || q.includes('reduce')) {
-        return `💡 <strong>3 Easy Carbon-Cutting Wins:</strong><br>1. Use YouBike for trips under 5 km.<br>2. Carpool or take the MRT on rainy days.<br>3. Swap one beef meal a week for plant-based dishes or chicken (~330 kg CO₂ saved/year).`;
-      }
-      return `🌿 Great question! Based on your <strong>${km} km/day</strong> commute with <strong>${model.name}</strong>, you produce <strong>${dailyCommute} kg CO₂/day</strong>. Try checking the <strong>Bike/MRT Savings</strong> section or <strong>Eco-Route Planner</strong> above to see lower-carbon alternatives!`;
-    }
-
-    function askPresetAI(promptText) {
-      appendChatMessage(promptText, true);
-      setTimeout(() => appendChatMessage(generateAIResponse(promptText), false), 250);
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('ai-chat-input');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      appendChatMessage(text, true);
-      setTimeout(() => appendChatMessage(generateAIResponse(text), false), 250);
-    }
-
-    // Initialization
     document.addEventListener('DOMContentLoaded', () => {
       renderCategories();
-      populateModelDropdown(appState.categoryId);
-      updateAllCalculations();
-      calculateEcoRoutes();
-      renderCarpoolList();
-      filterBikeLanes('all');
+      populateModelDropdown(state.categoryId);
+      updateTransportAndComparison();
+      renderIngredients();
+      renderBikeLanes();
       setYouBikeMode('card');
-      renderFoodItems();
 
-      document.getElementById('model-select').addEventListener('change', (e) => {
-        appState.modelId = e.target.value;
-        updateModelSpecNote();
-        updateAllCalculations();
+      document.getElementById('model-select').addEventListener('change', e => {
+        state.modelId = e.target.value;
+        updateModelSpec();
+        updateTransportAndComparison();
       });
 
-      document.getElementById('distance-input').addEventListener('input', (e) => {
-        let val = parseFloat(e.target.value);
-        if (isNaN(val) || val < 0) val = 0;
-        if (val > 500) val = 500;
-        appState.distanceKm = val;
-        document.getElementById('distance-slider').value = Math.min(120, val);
-        updateAllCalculations();
+      document.getElementById('distance-input').addEventListener('input', e => {
+        const v = Math.max(0, Math.min(500, Number(e.target.value) || 0));
+        state.distanceKm = v;
+        document.getElementById('distance-slider').value = Math.min(120, v);
+        updateTransportAndComparison();
       });
 
-      document.getElementById('distance-slider').addEventListener('input', (e) => {
-        const val = parseFloat(e.target.value);
-        appState.distanceKm = val;
-        document.getElementById('distance-input').value = val;
-        updateAllCalculations();
+      document.getElementById('distance-slider').addEventListener('input', e => {
+        const v = Number(e.target.value) || 0;
+        state.distanceKm = v;
+        document.getElementById('distance-input').value = v;
+        updateTransportAndComparison();
       });
 
-      document.getElementById('bike-lifecycle-toggle').addEventListener('change', (e) => {
-        appState.includeBikeLifecycle = e.target.checked;
-        updateAllCalculations();
+      document.getElementById('bike-lifecycle-toggle').addEventListener('change', e => {
+        state.includeBikeLifecycle = e.target.checked;
+        updateTransportAndComparison();
       });
 
       document.querySelectorAll('.preset-km-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const km = parseFloat(btn.getAttribute('data-km'));
-          appState.distanceKm = km;
-          document.getElementById('distance-input').value = km;
-          document.getElementById('distance-slider').value = km;
-          updateAllCalculations();
+          const v = Number(btn.getAttribute('data-km'));
+          state.distanceKm = v;
+          document.getElementById('distance-input').value = v;
+          document.getElementById('distance-slider').value = v;
+          updateTransportAndComparison();
         });
       });
     });
